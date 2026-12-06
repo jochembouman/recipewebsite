@@ -21,7 +21,10 @@ ingredients:
       - amount: 7
         name: kleine sjalotjes
         note: dun gesneden
-      - name: 2 kleine of 1 groot stuk citroengras gekneusd
+      - amount: 1
+        unit: groot stuk
+        name: citroengras
+        note: of 2 kleine, gekneusd
       - amount: 4
         name: kaffir lime blaadjes
       - amount: 1

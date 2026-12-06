@@ -11,18 +11,28 @@ ingredients:
   - items:
       - amount: 1
         name: grote rode ui
-      - name: het sap van 1,5 citroen
+      - amount: 1.5
+        name: citroen
+        note: het sap
       - name: Olijfolie
-      - name: Theelepel sumak
-      - name: Eetlepel mayonaise
-      - name: Eetlepel tahini
+      - amount: 1
+        unit: theelepel
+        name: sumak
+      - amount: 1
+        unit: eetlepel
+        name: mayonaise
+      - amount: 1
+        unit: eetlepel
+        name: tahini
       - amount: 1
         name: blok halloumi
       - amount: 4
         name: libanese wraps
       - name: Bladsla (andere sla kan ook)
       - name: Cherry tomaatjes in kwartjes gesneden
-      - name: 4-8 augurken in plakken gesneden
+      - amount: 6
+        name: augurken
+        note: 4 tot 8, in plakken gesneden
       - name: "Optioneel: Sriracha"
 note: Doe het blok halloumi even in de vriezer voordat je het gaat gebruiken, zodat je het makkelijker kan raspen.
 image: ./foto.jpg

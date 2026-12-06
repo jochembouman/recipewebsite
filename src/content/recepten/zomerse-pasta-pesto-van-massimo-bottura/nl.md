@@ -23,8 +23,12 @@ ingredients:
       - amount: 200
         unit: g
         name: tuinbonen
-      - name: grote bos munt
-      - name: grote bos basilicum
+      - amount: 1
+        unit: grote bos
+        name: munt
+      - amount: 1
+        unit: grote bos
+        name: basilicum
       - name: olijfolie
       - amount: 2
         name: stukken gran padano / parmezaan

@@ -35,12 +35,12 @@ ingredients:
         name: zwarte peper
       - amount: 4
         unit: el
-        name: bloem (ca. 30-40 g, voeg meer toe indien nodig)
+        name: bloem
   - group: Om te serveren
     items:
       - amount: 200
         unit: g
-        name: rijstnoedels (2 porties)
+        name: rijstnoedels
       - amount: 1
         name: zakje romaine sla
       - name: Komkommer (optioneel)
@@ -56,11 +56,18 @@ ingredients:
       - amount: 2
         unit: el
         name: rijstazijn
-      - name: Sap van 1 limoen
+      - amount: 1
+        name: limoen
+        note: het sap
       - amount: 240
         unit: ml
         name: kokend water
-      - name: Gehakte knoflook en chilipeper (ik gebruikte 3 tenen knoflook en 1 Thaise chilipeper)
+      - amount: 3
+        name: tenen knoflook
+        note: gehakt
+      - amount: 1
+        name: Thaise chilipeper
+        note: gehakt
       - name: Dun gesneden wortel
 ---
 

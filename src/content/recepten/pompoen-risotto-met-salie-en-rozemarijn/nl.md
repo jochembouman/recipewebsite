@@ -12,7 +12,9 @@ ingredients:
       - amount: 1
         unit: kg
         name: pompoen
-      - name: bosje salie en rozemarijn
+      - amount: 1
+        unit: bosje
+        name: salie en rozemarijn
       - name: groente bouillon
       - amount: 3
         name: tenen knoflook
@@ -24,7 +26,9 @@ ingredients:
       - amount: 100
         unit: ml
         name: witte wijn
-      - name: blokje parmezaan
+      - amount: 1
+        unit: blokje
+        name: parmezaan
       - name: Boter
       - name: Chilivlokken
       - name: "Optioneel: rucola"

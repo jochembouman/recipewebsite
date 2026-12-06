@@ -15,25 +15,25 @@ ingredients:
         note: geschild (geeft ca. 400 g in dunne reepjes)
       - amount: 15
         unit: g
-        name: grof zeezout of koosjer zout (1 el)
+        name: grof zeezout of koosjer zout
       - amount: 15
         unit: ml
-        name: appelazijn of andere milde azijn (1 el)
+        name: appelazijn of andere milde azijn
       - amount: 4
         unit: eetlepels
-        name: g gochugaru
+        name: gochugaru
       - amount: 8
         unit: g
-        name: suiker (2 tl)
+        name: suiker
       - amount: 2
         name: tenen knoflook
         note: fijngehakt
       - amount: 1
-        name: stengel lente-ui (ca. 15 g)
+        name: stengel lente-ui
         note: fijngesneden
       - amount: 3
         unit: g
-        name: geroosterd sesamzaad (1 tl)
+        name: geroosterd sesamzaad
 ---
 
 1. Schil de radijs en snijd hem in dunne reepjes, als lucifers.

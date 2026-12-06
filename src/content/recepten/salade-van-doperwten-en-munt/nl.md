@@ -9,12 +9,24 @@ servings:
   unit: persons
 ingredients:
   - items:
-      - name: Grote zak ingevroren doperwten
-      - name: Grote zak ingevroren edamame (soja boontjes)
-      - name: Twee pakken munt
-      - name: Stuk parmezaanse kaas
-      - name: Twee rode uien
-      - name: Grote zak spinazie
+      - amount: 1
+        unit: grote zak
+        name: diepvriesdoperwten
+      - amount: 1
+        unit: grote zak
+        name: diepvries-edamame
+        note: sojaboontjes
+      - amount: 2
+        unit: pakken
+        name: munt
+      - amount: 1
+        unit: stuk
+        name: Parmezaanse kaas
+      - amount: 2
+        name: rode uien
+      - amount: 1
+        unit: grote zak
+        name: spinazie
       - name: Komkommer
       - name: "Dressing: olijfolie, citroensap, zout, peper, mosterd"
 image: ./foto.jpg

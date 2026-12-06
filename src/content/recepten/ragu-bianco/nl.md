@@ -25,7 +25,9 @@ ingredients:
       - name: verse tijm
       - amount: 2
         name: chilis
-      - name: stuk pecorino
+      - amount: 1
+        unit: stuk
+        name: pecorino
       - amount: 900
         unit: g
         name: kippendijfilet

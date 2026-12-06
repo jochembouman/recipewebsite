@@ -10,13 +10,16 @@ servings:
   unit: persons
 ingredients:
   - items:
-      - name: Aziatische aubergines 500 gram
+      - amount: 500
+        unit: g
+        name: Aziatische aubergines
       - amount: 2
         unit: eetlepels
         name: maizena
       - amount: 2
         unit: eetlepels
-        name: soja saus (1 eetlepel light and 1 eetlepel dark als je het hebt)
+        name: sojasaus
+        note: half light, half dark als je het hebt
       - amount: 1
         unit: eetlepel
         name: Shaoxing wijn

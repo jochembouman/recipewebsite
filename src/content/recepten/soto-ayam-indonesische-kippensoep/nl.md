@@ -15,12 +15,18 @@ ingredients:
         name: sjalotten
       - amount: 4
         unit: cm
-        name: kurkuma (of 2 theelepels poeder)
-      - name: zakje Tom Yum kruiden (hete pepers, galangal, citroengras, kaffir limoen bladen) (https://dunyong.com/products/frozen-tom-yum-herbs-bua-luang-114g?_pos=6&_sid=98dcf69ea&_ss=r)
+        name: kurkuma
+        note: of 1 theelepel gemalen kurkuma per 2 cm
+      - amount: 1
+        unit: zakje
+        name: tom yum-kruiden (diepvries, toko)
+        note: "bijv. Bua Luang: hete pepers, galangal, citroengras en kaffirlimoenbladeren"
       - amount: 6
         unit: cm
         name: gember
-      - name: dunne rijstnoedels (200g)
+      - amount: 200
+        unit: g
+        name: dunne rijstnoedels
       - amount: 4
         name: eieren
       - amount: 1
@@ -43,7 +49,9 @@ ingredients:
       - amount: 600
         unit: g
         name: kippendij met bot (elk stukje kip werkt, liefst met bot. Gehele kip kan ook)
-      - name: "optioneel: 3 kemirinoten (let op: zijn rauw giftig). Kunnen vervangen worden met macadamianoten."
+      - amount: 3
+        name: kemirinoten
+        note: optioneel; rauw giftig, of gebruik macadamianoten
       - name: "optioneel: kokosmelk gebruiken ipv water voor een wat vollere soep"
 note: Het maken van de bomboe kan eventueel vervangen worden door een zakje.
 image: ./foto.jpg

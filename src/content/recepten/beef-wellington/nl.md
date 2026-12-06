@@ -18,7 +18,8 @@ ingredients:
         unit: g
         name: paddestoelen
       - name: Paar teentjes knoflook
-      - name: Twee sjalotten
+      - amount: 2
+        name: sjalotten
       - name: Verse tijm
       - amount: 2
         name: pakken parmaham (voor extra smaak met een truffelrand)

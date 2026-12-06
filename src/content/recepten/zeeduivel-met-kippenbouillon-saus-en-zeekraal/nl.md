@@ -12,7 +12,9 @@ ingredients:
       - amount: 300
         unit: g
         name: zeeduivel filet
-      - name: bakje zeekraal
+      - amount: 1
+        unit: bakje
+        name: zeekraal
       - amount: 1
         name: potje kippenfond
       - amount: 100
@@ -26,10 +28,13 @@ ingredients:
         name: room
       - amount: 1
         name: potje kappertjes
-      - name: handje tijm en peterselie
+      - amount: 1
+        unit: handje
+        name: tijm en peterselie
       - amount: 1
         name: bio citroen
-      - name: halve knolselderij
+      - amount: 0.5
+        name: knolselderij
 equipment:
   - staafmixer
   - rvs pan

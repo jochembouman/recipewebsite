@@ -11,7 +11,8 @@ ingredients:
   - items:
       - amount: 90
         unit: gram
-        name: vers broodkruim (liefst zuurdesem (dat zijn 2-3 sneden)
+        name: vers broodkruim
+        note: liefst van zuurdesembrood, 2 à 3 sneden
       - amount: 4
         name: aubergines
         note: in blokjes van grofweg 2,5 cm gesneden (1kg)
@@ -43,7 +44,10 @@ ingredients:
         unit: gram
         name: basilicumblaadjes
         note: in fijne repen gescheurd
-      - name: 1,5 blik van 40 gram gepelde romatomaten, glad gepureerd (600 gram)
+      - amount: 600
+        unit: gram
+        name: gepelde romatomaten uit blik
+        note: 1,5 blik van 400 g, glad gepureerd
       - amount: 1.5
         unit: theelepel
         name: tomatenpuree

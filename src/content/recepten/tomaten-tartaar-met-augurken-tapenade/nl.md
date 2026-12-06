@@ -11,7 +11,9 @@ ingredients:
   - items:
       - amount: 4
         name: rijstvellen
-      - name: ongeveer 8 pruimtomaten
+      - amount: 8
+        name: pruimtomaten
+        note: ongeveer
       - amount: 1
         name: sjalot
         note: gesnipperd

@@ -21,9 +21,9 @@ ingredients:
         name: groentebouillon
       - amount: 25
         unit: g
-        name: witte miso (ca. 1,5 el)
+        name: witte miso
       - amount: 2
-        name: sjalotten (ca. 80 g)
+        name: sjalotten
         note: fijngesnipperd
       - amount: 2
         name: tenen knoflook
@@ -33,10 +33,11 @@ ingredients:
         name: witte wijn
       - amount: 15
         unit: ml
-        name: olijfolie (1 el)
+        name: olijfolie
       - amount: 30
         unit: g
-        name: boter (15 g voor de paddestoelen, 15 g om de risotto af te maken)
+        name: boter
+        note: de helft voor de paddenstoelen, de helft om de risotto af te maken
       - amount: 30
         unit: g
         name: pecorino

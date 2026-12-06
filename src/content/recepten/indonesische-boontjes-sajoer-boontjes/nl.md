@@ -31,7 +31,10 @@ ingredients:
       - amount: 1
         unit: eetlepel
         name: laos (of verse laos/galangal)
-      - name: "optioneel: 50g kokoscreme (niet echt nodig)"
+      - amount: 50
+        unit: g
+        name: kokoscrème
+        note: optioneel
 image: ./foto.jpg
 imageAlt: Indonesische Boontjes (Sajoer Boontjes)
 ---

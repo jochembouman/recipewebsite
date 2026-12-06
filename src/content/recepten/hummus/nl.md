@@ -9,8 +9,12 @@ course: preserves-dips
 date: 2026-10-25
 ingredients:
   - items:
-      - name: Kikkererwten blik 400 gr
-      - name: Citroensap van ongeveer een halve citroen
+      - amount: 400
+        unit: g
+        name: kikkererwten uit blik
+      - amount: 0.5
+        name: citroen
+        note: het sap
       - amount: 2
         unit: eetlepels
         name: tahini
@@ -25,7 +29,9 @@ ingredients:
         name: koriander gemalen
       - name: IJsklontjes
       - name: Peper en zout
-      - name: "Optioneel: 1 rode biet"
+      - amount: 1
+        name: rode biet
+        note: optioneel
 equipment:
   - Foodprocessor
 note: Heerlijk op een broodje met crispy chili oil en gepekelde ui of in een falafelbowl.

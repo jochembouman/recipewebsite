@@ -19,10 +19,33 @@ ingredients:
         name: stuk parmezaan
         note: grana padano of pecorino
       - amount: 1
-        name: zakje croutons (of 1 pita in blokjes snijden en kort in de oven doen)
+        unit: zakje
+        name: croutons
+        note: of een pita in blokjes, kort in de oven
       - amount: 1
         name: potje kappertjes
-      - name: "Dressing: 2 theelepels fijne mosterd, 1 eetlepel grove mosterd, 2 theelepels honing, 1 teentje knoflook, 3 eetlepels azijn, zout, peper, scheutje olijfolie en wat cayenne peper."
+  - group: Dressing
+    items:
+      - amount: 2
+        unit: theelepels
+        name: fijne mosterd
+      - amount: 1
+        unit: eetlepel
+        name: grove mosterd
+      - amount: 2
+        unit: theelepels
+        name: honing
+      - amount: 1
+        name: teentje knoflook
+      - amount: 3
+        unit: eetlepels
+        name: azijn
+      - name: zout en peper
+      - amount: 1
+        unit: scheutje
+        name: olijfolie
+      - name: cayennepeper
+        note: een klein beetje
 note: Om een dikkere dressing te maken, kan een eidooier worden toegevoegd. Ook kunnen de kappertjes vervangen worden door twee ansjovisfilets.
 ---
 

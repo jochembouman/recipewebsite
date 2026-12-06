@@ -24,8 +24,46 @@ ingredients:
       - amount: 1 1/2
         unit: eetlepel
         name: palmsuiker
-      - name: "Droge kruiden: twee eetlepels korianderpoeder, 1 kaneelstokje, 5 kardemom, 1 steranijs, 2 laurierblad, 5 kaffirbladeren, 4 stengels citroengras"
-      - name: "bumbu: 4 chilis (thai bird eye bijvoorbeeld), 10 gedroogde chilis, 6 sjalotten, 4cm gember, 4 cm kurkuma, 4 stukken galangal, 1 kop knoflook, 4 kemirinoten"
+  - group: Bumbu
+    items:
+      - amount: 4
+        name: verse chilipepers
+        note: bijv. Thaise bird's eye
+      - amount: 10
+        name: gedroogde chilipepers
+      - amount: 6
+        name: sjalotten
+      - amount: 4
+        unit: cm
+        name: gember
+      - amount: 4
+        unit: cm
+        name: kurkuma
+      - amount: 4
+        unit: stukjes
+        name: galangal
+      - amount: 1
+        unit: bol
+        name: knoflook
+      - amount: 4
+        name: kemirinoten
+  - group: Droge kruiden
+    items:
+      - amount: 2
+        unit: eetlepels
+        name: korianderpoeder
+      - amount: 1
+        name: kaneelstokje
+      - amount: 5
+        name: kardemompeulen
+      - amount: 1
+        name: steranijs
+      - amount: 2
+        name: laurierbladeren
+      - amount: 5
+        name: kaffirlimoenbladeren
+      - amount: 4
+        name: stengels citroengras
 image: ./foto.jpg
 imageAlt: Rendang
 ---

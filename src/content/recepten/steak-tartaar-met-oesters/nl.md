@@ -16,7 +16,9 @@ ingredients:
       - amount: 100
         unit: gr
         name: oesters (zonder schelp)
-      - name: klein handje bieslook
+      - amount: 1
+        unit: klein handje
+        name: bieslook
       - name: olie (niet om te bakken)
       - amount: 1/4
         name: komkommer
@@ -34,7 +36,9 @@ ingredients:
         unit: eetlepel
         name: kappertjes
       - name: cornichons gesnipperd
-      - name: 1 grote of 2 kleine sjalotjes gesnipperd
+      - amount: 1
+        name: grote sjalot
+        note: of 2 kleine, gesnipperd
 equipment:
   - blender
   - staafmixer

@@ -15,7 +15,7 @@ ingredients:
         name: lauwwarm water
       - amount: 7
         unit: gram
-        name: gist (1 pakje)
+        name: gist
       - amount: 500
         unit: gram
         name: patentbloem

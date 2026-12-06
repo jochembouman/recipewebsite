@@ -15,7 +15,8 @@ ingredients:
         note: kontjes verwijderd
       - amount: 2
         unit: eetlepels
-        name: laag zout soyasaus (of 1 eetlepel soja en 1 eetlepel water)
+        name: sojasaus met minder zout
+        note: of half gewone sojasaus, half water
       - amount: 1
         unit: eetlepel
         name: rijstazijn

@@ -33,13 +33,16 @@ ingredients:
       - amount: 165
         unit: ml
         name: kokosmelk
-      - name: Limoensap van 2 limoenen
+      - amount: 2
+        name: limoenen
+        note: het sap
       - amount: 2
         unit: eetlepel
         name: vissaus
       - amount: 1
         unit: eetlepel
-        name: Thaise chili pasta (https://www.orientalwebshop.nl/nl/pantainorasingh-chilli-paste-with-soya-bean-oil-500g-500?utm_source=google&utm_medium=cpc&utm_campaign=HH+-+NL+-+PM+-+Zombies&utm_source=google&utm_medium=cpc&campaignid=20416693369&adgroupid=&adid=&gad_source=1&gbraid=0AAAAADOpkDb9_6xN40C1B6Z10rlS09xtd&gclid=CjwKCAiA7Y28BhAnEiwAAdOJUMfd7bW05rmmx3sFc6YHyYAtii0ab5yZdLeVNMEu9HkMXEwlFdKKaBoCU-IQAvD_BwE)
+        name: Thaise chilipasta
+        note: bijv. Pantainorasingh chilli paste with soya bean oil
       - name: Vorm van proteïne (kip, garnaal of tofu kan goed)
       - amount: 400
         unit: gram

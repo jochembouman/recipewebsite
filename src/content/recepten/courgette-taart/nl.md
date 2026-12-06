@@ -10,7 +10,8 @@ servings:
 ingredients:
   - items:
       - amount: 2
-        name: courgettes (1 gele, 1 groene)
+        name: courgettes
+        note: half geel, half groen
       - amount: 3
         unit: el
         name: extra vierge olijfolie

@@ -54,7 +54,10 @@ ingredients:
       - amount: 200
         unit: ml
         name: kokosroom
-      - name: 400-600 ml kokosmelk
+      - amount: 500
+        unit: ml
+        name: kokosmelk
+        note: meer of minder, naar gewenste dikte
       - amount: 400
         unit: g
         name: stevige tofu
@@ -79,9 +82,15 @@ ingredients:
       - amount: 1
         name: rode peper
         note: zaadlijsten verwijderd en dun gesneden
-      - name: handvol Thaise basilicumblaadjes
-      - name: handvol korianderblaadjes
-      - name: sap van 1 limoen
+      - amount: 1
+        unit: handvol
+        name: Thaise basilicumblaadjes
+      - amount: 1
+        unit: handvol
+        name: korianderblaadjes
+      - amount: 1
+        name: limoen
+        note: het sap
   - group: Om te serveren
     items:
       - amount: 400

@@ -11,7 +11,8 @@ ingredients:
   - items:
       - amount: 200
         unit: g
-        name: bloem (kan patentmeel zijn of 00 bloem)
+        name: bloem
+        note: 00-bloem of patentmeel
       - amount: 2
         name: eieren
       - amount: 1
@@ -22,12 +23,20 @@ ingredients:
         name: blok parmezaan
       - amount: 2
         name: teentjes knoflook
-      - name: handje salie
-      - name: handje basilicum
+      - amount: 1
+        unit: handje
+        name: salie
+      - amount: 1
+        unit: handje
+        name: basilicum
       - name: chilivlokken
       - name: olijfolie
-      - name: handje paneermiddel
-      - name: pakje boter
+      - amount: 1
+        unit: handje
+        name: paneermiddel
+      - amount: 1
+        unit: pakje
+        name: boter
 equipment:
   - pastamachine
 note: serveer eventueel met capresesalade, of wat rucola. Basilicum kan ook vervangen worden door rozemarijn.

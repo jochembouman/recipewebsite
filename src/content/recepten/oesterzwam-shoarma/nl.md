@@ -9,7 +9,9 @@ servings:
   unit: persons
 ingredients:
   - items:
-      - name: Pak Libanese wraps
+      - amount: 1
+        unit: pak
+        name: Libanese wraps
       - amount: 1
         name: grote rode ui
       - amount: 1.5
@@ -18,7 +20,9 @@ ingredients:
       - amount: 2
         name: tomaten of een bakje cherrytomaten
       - name: IJsbergsla of romaine sla
-      - name: Pakje peterselie
+      - amount: 1
+        unit: pakje
+        name: peterselie
       - name: Gepekelde pepers (optioneel)
       - amount: 600
         unit: g

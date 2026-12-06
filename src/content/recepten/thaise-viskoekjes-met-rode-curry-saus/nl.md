@@ -39,7 +39,7 @@ ingredients:
         name: stengel citroengras
       - amount: 6
         unit: g
-        name: fijne kristalsuiker (ca. 1 tl)
+        name: fijne kristalsuiker
       - amount: 35
         unit: ml
         name: water

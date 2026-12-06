@@ -33,7 +33,10 @@ ingredients:
     items:
       - amount: 2
         name: grote venkels
-      - name: Handje pistache (of een andere noot)
+      - amount: 1
+        unit: handje
+        name: pistachenoten
+        note: of een andere noot
       - amount: 1
         name: zakje croutons
       - name: Parmezaanse kaas

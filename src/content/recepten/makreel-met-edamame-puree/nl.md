@@ -27,7 +27,8 @@ ingredients:
         name: koud water (om de kombu te weken)
       - amount: 10
         unit: g
-        name: kombu (ca. 1 stuk van 10 x 10 cm)
+        name: kombu
+        note: ca. 1 stuk van 10 × 10 cm
       - amount: 500
         unit: ml
         name: frituurolie
@@ -45,27 +46,27 @@ ingredients:
         name: witte wijnazijn
       - amount: 15
         unit: g
-        name: mosterd (1 el)
+        name: mosterd
       - amount: 4
         name: kleine sjalotten
       - amount: 15
         unit: g
-        name: suiker (1 el)
+        name: suiker
       - amount: 10
         unit: g
         name: verse bieslook
       - amount: 10
         unit: g
-        name: sesamzaadjes (1 el)
+        name: sesamzaadjes
       - amount: 15
         unit: ml
-        name: groene olie (1 el)
+        name: groene olie
       - amount: 20
         unit: g
         name: saladeblaadjes (een handje)
       - amount: 15
         unit: ml
-        name: olie om de vis in te bakken (1 el)
+        name: olie om de vis in te bakken
       - name: Zout
       - name: Peper
 ---

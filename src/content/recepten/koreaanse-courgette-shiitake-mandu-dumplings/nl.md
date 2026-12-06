@@ -22,7 +22,14 @@ ingredients:
       - amount: 2
         unit: tl
         name: sesamolie
-      - name: 2 tl sojasaus + 4 el
+      - amount: 2
+        unit: tl
+        name: sojasaus
+        note: voor de vulling
+      - amount: 4
+        unit: el
+        name: sojasaus
+        note: voor de dipsaus
       - amount: 2
         name: tenen knoflook fijngesneden
       - amount: 30
@@ -30,7 +37,10 @@ ingredients:
       - amount: 4
         unit: el
         name: rijstazijn
-      - name: grote snuf gochugaru + extra voor erbij
+      - amount: 1
+        unit: grote snuf
+        name: gochugaru
+        note: plus extra om te serveren
 equipment:
   - Stoommandje optioneel
 note: Kan natuurlijk ook goed als bijgerecht

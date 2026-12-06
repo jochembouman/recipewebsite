@@ -34,7 +34,9 @@ ingredients:
         name: witte basterdsuiker
       - amount: 2
         name: eieren
-      - name: geraspte schil van 1 citroen
+      - amount: 1
+        name: citroen
+        note: alleen de geraspte schil
       - amount: 1
         unit: eetlepel
         name: melk
