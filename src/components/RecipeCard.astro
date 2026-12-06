@@ -1,7 +1,12 @@
 ---
+/**
+ * A recipe in an overview. No frame or shadow: the photo is the card. Below it the title,
+ * a line of metadata (course, time) and at most two tags, the average rating first.
+ */
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
-import TagList, { type Tag } from './TagList.astro';
+import Tag from './Tag.astro';
+import type { Tag as TagData } from './TagList.astro';
 
 export interface RecipeCardData {
   href: string;
@@ -9,27 +14,29 @@ export interface RecipeCardData {
   /** Only drafts may lack a photo. */
   image?: ImageMetadata;
   imageAlt?: string;
-  tags: Tag[];
-  /** Small label, e.g. the content language when a translation is missing. */
-  badge?: string;
+  /** e.g. ["Hoofdgerechten", "45 min"], shown as "Hoofdgerechten · 45 min". */
+  meta: string[];
+  /** Average rating: `label` is shown ("4,5"), `text` is read out ("Gemiddeld 4,5 van 5"). */
+  rating?: { label: string; text: string };
+  tags: TagData[];
 }
 
 interface Props extends RecipeCardData {
   headingLevel?: 'h2' | 'h3';
 }
 
-const { href, title, image, imageAlt, tags, badge, headingLevel: Heading = 'h3' } = Astro.props;
+const { href, title, image, imageAlt, meta, rating, tags, headingLevel: Heading = 'h3' } = Astro.props;
 ---
 
 <article class="recipe-card">
-  <div class="recipe-card__media">
+  <div class="recipe-card__photo">
     {
       image && (
         <Image
           src={image}
           alt={imageAlt ?? ''}
           widths={[400, 800]}
-          sizes="(min-width: 48rem) 22rem, 100vw"
+          sizes="(min-width: 48rem) 20rem, 50vw"
           class="recipe-card__image"
           loading="lazy"
         />
@@ -40,8 +47,26 @@ const { href, title, image, imageAlt, tags, badge, headingLevel: Heading = 'h3' 
     <Heading class="recipe-card__title">
       <a class="recipe-card__link" href={href}>{title}</a>
     </Heading>
-    {badge && <p class="recipe-card__badge">{badge}</p>}
-    <TagList tags={tags} />
+    {meta.length > 0 && <p class="recipe-card__meta">{meta.join(' · ')}</p>}
+    {
+      (rating || tags.length > 0) && (
+        <ul class="recipe-card__tags">
+          {rating && (
+            <li>
+              <Tag>
+                <span aria-hidden="true">★ {rating.label}</span>
+                <span class="visually-hidden">{rating.text}</span>
+              </Tag>
+            </li>
+          )}
+          {tags.map((tag) => (
+            <li>
+              <Tag variant="outline">{tag.label}</Tag>
+            </li>
+          ))}
+        </ul>
+      )
+    }
   </div>
 </article>
 
@@ -50,64 +75,82 @@ const { href, title, image, imageAlt, tags, badge, headingLevel: Heading = 'h3' 
     position: relative;
     display: flex;
     flex-direction: column;
-    height: 100%;
+    gap: var(--space-xs);
+  }
+
+  .recipe-card__photo {
     overflow: hidden;
-    border: var(--border-width) solid var(--color-border);
-    border-radius: var(--radius-lg);
-    background: var(--color-surface);
-    box-shadow: var(--shadow-sm);
-    transition: box-shadow var(--duration-base) var(--easing-standard);
-  }
-
-  .recipe-card:hover {
-    box-shadow: var(--shadow-md);
-  }
-
-  /* Make the whole card clickable through the title link. */
-  .recipe-card:focus-within {
-    outline: var(--focus-ring-width) solid var(--color-focus);
-    outline-offset: var(--focus-ring-offset);
-  }
-
-  .recipe-card__media {
-    aspect-ratio: 3 / 2;
-    background: var(--color-surface-muted);
+    aspect-ratio: 4 / 5;
+    border-radius: var(--radius-md);
+    background: var(--color-photo-placeholder);
   }
 
   .recipe-card :global(.recipe-card__image) {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transition: transform var(--duration-base) var(--easing-standard);
+  }
+
+  .recipe-card:hover :global(.recipe-card__image) {
+    transform: scale(1.03);
   }
 
   .recipe-card__body {
     display: flex;
     flex-direction: column;
-    gap: var(--space-xs);
-    padding: var(--space-md);
+    gap: var(--space-3xs);
   }
 
   .recipe-card__title {
-    font-size: var(--text-lg);
+    font-size: var(--text-card);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-card);
+    letter-spacing: var(--letter-spacing-card);
+    overflow-wrap: break-word;
+    hyphens: auto;
   }
 
   .recipe-card__link {
-    color: var(--color-heading);
+    color: var(--color-text);
     text-decoration: none;
+  }
+
+  .recipe-card:hover .recipe-card__link {
+    text-decoration: underline;
+  }
+
+  /* The whole card is clickable through the title link; the focus ring goes around the photo. */
+  .recipe-card__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-md);
   }
 
   .recipe-card__link:focus-visible {
     outline: none;
   }
 
-  .recipe-card__link::after {
-    content: '';
-    position: absolute;
-    inset: 0;
+  .recipe-card__link:focus-visible::after {
+    outline: var(--focus-ring-width) solid var(--color-focus);
+    outline-offset: var(--focus-ring-offset);
   }
 
-  .recipe-card__badge {
+  .recipe-card__meta {
     color: var(--color-text-muted);
-    font-size: var(--text-xs);
+    font-family: var(--font-mono);
+    font-size: var(--text-meta);
+    letter-spacing: var(--letter-spacing-meta);
+    line-height: var(--line-height-small);
+  }
+
+  .recipe-card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    margin-top: var(--space-xs);
+    padding: 0;
+    list-style: none;
   }
 </style>

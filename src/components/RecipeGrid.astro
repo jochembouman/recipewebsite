@@ -14,7 +14,7 @@ const { recipes, emptyText, headingLevel } = Astro.props;
 
 {
   recipes.length > 0 ? (
-    <Grid as="ul">
+    <Grid as="ul" columns={2} columnsWide={3} gap="md" rowGap="lg">
       {recipes.map((recipe) => (
         <li>
           <RecipeCard {...recipe} headingLevel={headingLevel} />

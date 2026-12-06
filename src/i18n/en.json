@@ -5,11 +5,9 @@
   },
   "nav": {
     "label": "Main menu",
-    "open": "Open menu",
-    "close": "Close menu",
-    "home": "Home",
-    "menuHeading": "Menu",
+    "recipes": "Recipes",
     "about": "About us",
+    "courses": "Courses",
     "skipToContent": "Skip to content"
   },
   "language": {
@@ -36,10 +34,9 @@
     "countOne": "1 recipe"
   },
   "home": {
-    "title": "Recipes",
     "intro": "Dishes we keep coming back to.",
     "latest": "Latest recipes",
-    "viewAll": "View all recipes",
+    "viewAll": "View all",
     "aboutHeading": "About us",
     "aboutLink": "Read more about us"
   },
@@ -106,7 +103,9 @@
     "tokoFactor": "Toko factor",
     "jochem": "Tasty (Jochem)",
     "anna": "Tasty (Anna)",
-    "value": "{value} out of 5"
+    "value": "{value} out of 5",
+    "average": "Average {value} out of 5",
+    "outOf": "out of 5"
   },
   "tags": {
     "groups": {

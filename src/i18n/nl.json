@@ -5,11 +5,9 @@
   },
   "nav": {
     "label": "Hoofdmenu",
-    "open": "Menu openen",
-    "close": "Menu sluiten",
-    "home": "Home",
-    "menuHeading": "Menu",
+    "recipes": "Recepten",
     "about": "Over ons",
+    "courses": "Gangen",
     "skipToContent": "Ga naar de inhoud"
   },
   "language": {
@@ -36,10 +34,9 @@
     "countOne": "1 recept"
   },
   "home": {
-    "title": "Recepten",
     "intro": "Gerechten die we steeds opnieuw maken.",
     "latest": "Laatste recepten",
-    "viewAll": "Bekijk alle recepten",
+    "viewAll": "Bekijk alles",
     "aboutHeading": "Over ons",
     "aboutLink": "Lees meer over ons"
   },
@@ -106,7 +103,9 @@
     "tokoFactor": "Toko gehalte",
     "jochem": "Lekker Jochem",
     "anna": "Lekker Anna",
-    "value": "{value} van 5"
+    "value": "{value} van 5",
+    "average": "Gemiddeld {value} van 5",
+    "outOf": "van 5"
   },
   "tags": {
     "groups": {

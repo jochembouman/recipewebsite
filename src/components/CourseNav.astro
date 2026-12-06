@@ -1,0 +1,34 @@
+---
+/** Pill links to every course page and to all recipes. The current one is the solid tag. */
+import Tag from './Tag.astro';
+import Cluster from './layout/Cluster.astro';
+import { localizedPath, useTranslations, type Lang } from '../i18n/utils';
+import { courses, type Course } from '../lib/taxonomy';
+
+interface Props {
+  lang: Lang;
+  current?: Course | 'all';
+}
+
+const { lang, current } = Astro.props;
+const t = useTranslations(lang);
+const links = [...courses, 'all' as const].map((course) => ({
+  href: localizedPath(lang, `menu/${course}`),
+  label: course === 'all' ? t('course.allTitle') : t(`courses.${course}`),
+  current: course === current,
+}));
+---
+
+<nav aria-label={t('nav.courses')} data-print-hidden>
+  <Cluster as="ul" gap="xs">
+    {
+      links.map((link) => (
+        <li>
+          <Tag href={link.href} variant={link.current ? 'solid' : 'soft'} aria-current={link.current ? 'page' : undefined}>
+            {link.label}
+          </Tag>
+        </li>
+      ))
+    }
+  </Cluster>
+</nav>

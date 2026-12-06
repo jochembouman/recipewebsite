@@ -1,5 +1,8 @@
 ---
-/** A titled section. The heading id links the section to its title for screen readers. */
+/**
+ * A titled section. The heading id links the section to its title for screen readers.
+ * An optional `action` slot sits at the end of the heading row (e.g. "View all →").
+ */
 import Stack from './layout/Stack.astro';
 
 interface Props {
@@ -22,8 +25,29 @@ const {
 ---
 
 <Stack as="section" gap="md" aria-labelledby={`${id}-heading`} id={id} class={className} {...rest}>
-  <Heading id={`${id}-heading`} class:list={['content-section__heading', { 'visually-hidden': visuallyHiddenHeading }]}>
-    {heading}
-  </Heading>
+  {
+    Astro.slots.has('action') ? (
+      <div class="content-section__header">
+        <Heading id={`${id}-heading`} class="content-section__heading">
+          {heading}
+        </Heading>
+        <slot name="action" />
+      </div>
+    ) : (
+      <Heading id={`${id}-heading`} class:list={['content-section__heading', { 'visually-hidden': visuallyHiddenHeading }]}>
+        {heading}
+      </Heading>
+    )
+  }
   <slot />
 </Stack>
+
+<style>
+  .content-section__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-xs) var(--space-md);
+  }
+</style>

@@ -6,7 +6,7 @@ import IngredientList from '../../../components/IngredientList.astro';
 import MetaList from '../../../components/MetaList.astro';
 import Notice from '../../../components/Notice.astro';
 import PrintButton from '../../../components/PrintButton.astro';
-import RatingList from '../../../components/RatingList.astro';
+import Rating from '../../../components/Rating.astro';
 import ServingsScaler from '../../../components/ServingsScaler.astro';
 import StepList from '../../../components/StepList.astro';
 import TagList from '../../../components/TagList.astro';
@@ -14,7 +14,7 @@ import Cluster from '../../../components/layout/Cluster.astro';
 import Stack from '../../../components/layout/Stack.astro';
 import PageLayout from '../../../layouts/PageLayout.astro';
 import { languages, locales, localizedPath, useTranslations } from '../../../i18n/utils';
-import { formatMinutes, getRecipes, tagLabels, type Recipe } from '../../../lib/recipes';
+import { averageRating, formatMinutes, formatRating, getRecipes, tagLabels, type Recipe } from '../../../lib/recipes';
 import { ratingKeys } from '../../../lib/taxonomy';
 
 export async function getStaticPaths() {
@@ -44,9 +44,10 @@ const numberFormat = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 })
 const ratings = ratingKeys.flatMap((key) => {
   const value = data.ratings[key];
   if (value === undefined) return [];
-  const valueLabel = numberFormat.format(value);
-  return [{ key, label: t(`ratings.${key}`), value, valueLabel, valueText: t('ratings.value', { value: valueLabel }) }];
+  return [{ key, label: t(`ratings.${key}`), value, valueText: t('ratings.value', { value: numberFormat.format(value) }) }];
 });
+const average = averageRating(recipe);
+const averageLabel = average === undefined ? undefined : formatRating(average, locale);
 
 const servingsUnit = data.servings && `recipe.servingsFor.${data.servings.unit}`;
 const noteParagraphs = data.note?.split(/\n\s*\n/) ?? [];
@@ -63,30 +64,58 @@ const courseLabel = t(`courses.${data.course}`);
   imageAlt={ogImage && data.imageAlt}
   type="article"
 >
-  <article class="recipe" lang={isFallback ? contentLang : undefined}>
-    <Stack as="header" gap="md" class="recipe__header">
+  <article class:list={['recipe', { 'recipe--no-photo': !data.image }]} lang={isFallback ? contentLang : undefined}>
+    <Stack as="header" gap="md" class="recipe__intro">
       <p class="recipe__breadcrumb" lang={lang} data-print-hidden>
-        <a href={courseHref}>{t('recipe.backToCourse', { course: courseLabel })}</a>
+        <a href={courseHref}><span aria-hidden="true">←</span> {t('recipe.backToCourse', { course: courseLabel })}</a>
       </p>
       {data.draft && <Notice lang={lang}>{t('recipe.draftNotice')}</Notice>}
       {isFallback && <Notice lang={lang}>{t('recipe.fallbackNotice', { language: t(`recipe.fallbackLanguage.${contentLang}`) })}</Notice>}
+      <div lang={lang}><TagList tags={tagLabels(recipe, t, locale)} /></div>
       <h1>{data.title}</h1>
       {data.description && <p class="recipe__description">{data.description}</p>}
-      <div lang={lang}><TagList tags={tagLabels(recipe, t, locale)} /></div>
-      <Cluster gap="md" justify="between" lang={lang}>
+      {
+        averageLabel && ratings.length > 0 && (
+          <div lang={lang}>
+            <Rating
+              average={{
+                label: averageLabel,
+                ofLabel: t('ratings.outOf'),
+                text: t('ratings.average', { value: averageLabel }),
+              }}
+              ratings={ratings}
+            />
+          </div>
+        )
+      }
+      <Cluster gap="md" lang={lang} class="recipe__meta">
         <MetaList items={timeItems} />
+        {
+          data.servings && servingsUnit && (
+            <ServingsScaler
+              target="ingredient-list"
+              servings={data.servings.amount}
+              locale={locale}
+              label={t('recipe.servings')}
+              decreaseLabel={t('recipe.decreaseServings')}
+              increaseLabel={t('recipe.increaseServings')}
+              servingsTemplate={t(servingsUnit)}
+              servingsOneTemplate={t(`${servingsUnit}One`)}
+            />
+          )
+        }
         <PrintButton label={t('recipe.print')} />
       </Cluster>
     </Stack>
 
     {
       data.image && (
-        <figure class="recipe__figure">
+        <figure class="recipe__photo">
           <Image
             src={data.image}
             alt={data.imageAlt ?? ''}
-            widths={[600, 900, 1200]}
-            sizes="(min-width: 72rem) 72rem, 100vw"
+            widths={[500, 800, 1000]}
+            sizes="(min-width: 56rem) 26rem, 100vw"
             class="recipe__image"
             loading="eager"
             fetchpriority="high"
@@ -95,168 +124,218 @@ const courseLabel = t(`courses.${data.course}`);
       )
     }
 
-    <div class="recipe__body">
-      <Stack gap="xl" class="recipe__aside">
-        <ContentSection id="ingredients" heading={t('recipe.ingredients')} lang={lang}>
-          {
-            data.servings && servingsUnit && (
-              <ServingsScaler
-                target="ingredient-list"
-                servings={data.servings.amount}
-                locale={locale}
-                label={t('recipe.servings')}
-                decreaseLabel={t('recipe.decreaseServings')}
-                increaseLabel={t('recipe.increaseServings')}
-                servingsTemplate={t(servingsUnit)}
-                servingsOneTemplate={t(`${servingsUnit}One`)}
-              />
-            )
-          }
-          <div lang={contentLang}>
-            <IngredientList id="ingredient-list" groups={data.ingredients} locale={locale} />
-          </div>
-        </ContentSection>
+    <Stack gap="xl" class="recipe__ingredients">
+      <ContentSection id="ingredients" heading={t('recipe.ingredients')} lang={lang}>
+        <div lang={contentLang}>
+          <IngredientList id="ingredient-list" groups={data.ingredients} locale={locale} />
+        </div>
+      </ContentSection>
 
-        {
-          data.equipment.length > 0 && (
-            <ContentSection id="equipment" heading={t('recipe.equipment')} lang={lang}>
-              <ul class="recipe__equipment" lang={contentLang}>
-                {data.equipment.map((item) => (
-                  <li>{item}</li>
-                ))}
-              </ul>
-            </ContentSection>
-          )
-        }
+      {
+        data.equipment.length > 0 && (
+          <ContentSection id="equipment" heading={t('recipe.equipment')} lang={lang}>
+            <ul class="recipe__equipment" lang={contentLang}>
+              {data.equipment.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </ContentSection>
+        )
+      }
+    </Stack>
 
-        {
-          ratings.length > 0 && (
-            <ContentSection id="ratings" heading={t('recipe.ratings')} lang={lang} data-print-keep>
-              <RatingList ratings={ratings} />
-            </ContentSection>
-          )
-        }
-      </Stack>
+    <hr class="recipe__rule" />
 
-      <Stack gap="xl" class="recipe__main">
-        <ContentSection id="steps" heading={t('recipe.steps')} lang={lang}>
-          <StepList lang={contentLang}>
-            <Content />
-          </StepList>
-        </ContentSection>
+    <Stack gap="xl" class="recipe__method">
+      <ContentSection id="steps" heading={t('recipe.steps')} lang={lang}>
+        <StepList lang={contentLang}>
+          <Content />
+        </StepList>
+      </ContentSection>
 
-        {
-          data.note && (
-            <ContentSection id="note" heading={t('recipe.note')} lang={lang} class="recipe__note" data-print-keep>
-              <div lang={contentLang}>
-                {noteParagraphs.map((paragraph) => (
-                  <p>{paragraph}</p>
-                ))}
-              </div>
-            </ContentSection>
-          )
-        }
+      {
+        data.note && (
+          <ContentSection id="note" heading={t('recipe.note')} lang={lang} class="recipe__note" data-print-keep>
+            <div lang={contentLang}>
+              {noteParagraphs.map((paragraph) => (
+                <p>{paragraph}</p>
+              ))}
+            </div>
+          </ContentSection>
+        )
+      }
 
-        {
-          data.source && (
-            <ContentSection id="source" heading={t('recipe.source')} lang={lang}>
-              <p lang={contentLang}>
-                {data.source.url ? (
-                  <a href={data.source.url} rel="noopener">
-                    {data.source.label}
-                  </a>
-                ) : (
-                  data.source.label
-                )}
-              </p>
-            </ContentSection>
-          )
-        }
-      </Stack>
-    </div>
+      {
+        data.source && (
+          <ContentSection id="source" heading={t('recipe.source')} lang={lang}>
+            <p lang={contentLang}>
+              {data.source.url ? (
+                <a href={data.source.url} rel="noopener">
+                  {data.source.label}
+                </a>
+              ) : (
+                data.source.label
+              )}
+            </p>
+          </ContentSection>
+        )
+      }
+    </Stack>
   </article>
 </PageLayout>
 
 <style>
-  /* Layout of the recipe page: one column on phones, ingredients beside the steps on wider screens. */
+  /*
+   * Layout of the recipe page (design system "RecipePage"): two rows of two columns, separated by a
+   * thin line. Top: intro and rating | ingredients. Bottom: photo | method.
+   * On phones one column: intro, photo, ingredients, method.
+   */
   .recipe {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-xl);
-  }
-
-  .recipe__body {
     display: grid;
+    grid-template-areas:
+      'intro'
+      'photo'
+      'ingredients'
+      'method';
     gap: var(--space-2xl);
   }
 
-  @media (min-width: 56rem) {
-    .recipe__body {
-      grid-template-columns: minmax(16rem, 1fr) 2fr;
-      align-items: start;
-    }
+  .recipe :global(.recipe__intro) {
+    grid-area: intro;
   }
 
-  @media print {
-    .recipe__body {
-      grid-template-columns: 1fr 2fr;
-      gap: var(--space-xl);
+  .recipe__photo {
+    grid-area: photo;
+  }
+
+  .recipe :global(.recipe__ingredients) {
+    grid-area: ingredients;
+  }
+
+  .recipe :global(.recipe__method) {
+    grid-area: method;
+  }
+
+  .recipe__rule {
+    display: none;
+    grid-area: rule;
+    width: 100%;
+    margin: 0;
+    border: 0;
+    border-top: var(--border-width) solid var(--color-border);
+  }
+
+  @media (min-width: 56rem) {
+    .recipe {
+      grid-template-columns: 5fr 6fr;
+      grid-template-areas:
+        'intro ingredients'
+        'rule rule'
+        'photo method';
+      align-items: start;
+    }
+
+    .recipe--no-photo {
+      grid-template-areas:
+        'intro ingredients'
+        'rule rule'
+        'method method';
+    }
+
+    .recipe__rule {
+      display: block;
+    }
+
+    .recipe__photo {
+      position: sticky;
+      top: var(--space-lg);
     }
   }
 
   /* Appearance */
   .recipe__breadcrumb {
-    font-size: var(--text-sm);
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-small);
+    letter-spacing: var(--letter-spacing-label);
+    text-transform: lowercase;
   }
 
+  /* The intro under the title: light italic, soft and quirky. */
   .recipe__description {
-    max-width: var(--reading-width);
-    color: var(--color-text-muted);
-    font-size: var(--text-lg);
+    font-size: var(--text-intro);
+    font-style: italic;
+    font-weight: var(--font-weight-light);
+    font-variation-settings: var(--font-variation-heading);
+    line-height: var(--line-height-intro);
   }
 
-  .recipe__figure {
+  .recipe__breadcrumb a {
+    text-decoration: none;
+  }
+
+  .recipe__breadcrumb a:hover {
+    text-decoration: underline;
+  }
+
+  .recipe__photo {
     overflow: hidden;
-    border-radius: var(--radius-lg);
-    background: var(--color-surface-muted);
+    border-radius: var(--radius-md);
+    background: var(--color-photo-placeholder);
   }
 
   .recipe :global(.recipe__image) {
     width: 100%;
-    aspect-ratio: 3 / 2;
+    aspect-ratio: 4 / 5;
     object-fit: cover;
-  }
-
-  .recipe :global(.recipe__aside) {
-    padding: var(--space-lg);
-    border: var(--border-width) solid var(--color-border);
-    border-radius: var(--radius-lg);
-    background: var(--color-surface);
   }
 
   .recipe__equipment {
     padding-inline-start: var(--space-lg);
+    font-size: var(--text-list);
+    line-height: var(--line-height-list);
   }
 
   .recipe :global(.recipe__note) {
     padding: var(--space-lg);
-    border-radius: var(--radius-lg);
-    background: var(--color-surface-muted);
+    border-radius: var(--radius-md);
+    background: var(--color-panel);
   }
 
   .recipe :global(.recipe__note) p + p {
     margin-top: var(--space-sm);
   }
 
+  /* On paper: intro next to a small photo, then ingredients and method across the full width. */
   @media print {
-    .recipe :global(.recipe__aside),
-    .recipe :global(.recipe__note) {
-      padding: 0;
-      border: 0;
+    .recipe {
+      grid-template-columns: 1fr auto;
+      grid-template-areas:
+        'intro photo'
+        'ingredients ingredients'
+        'method method';
+      gap: var(--space-lg);
     }
 
-    .recipe :global(.recipe__image) {
-      aspect-ratio: auto;
+    .recipe--no-photo {
+      grid-template-areas:
+        'intro intro'
+        'ingredients ingredients'
+        'method method';
+    }
+
+    .recipe__rule {
+      display: none;
+    }
+
+    .recipe__photo {
+      position: static;
+      width: 5cm;
+    }
+
+    .recipe :global(.recipe__note) {
+      padding: 0;
     }
   }
 </style>

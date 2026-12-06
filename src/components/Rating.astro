@@ -1,0 +1,172 @@
+---
+/**
+ * Design system "Rating": the average in a green circle, and one row of five stars per category,
+ * between two thin lines. Ratings in steps of 0.5 show a half-filled star.
+ */
+export interface RatingRow {
+  key: string;
+  label: string;
+  value: number;
+  /** Full text for screen readers, e.g. "3,5 van 5" */
+  valueText: string;
+}
+
+interface Props {
+  /** `label` is shown in the circle ("4,5"), `ofLabel` below it ("van 5"), `text` is read out. */
+  average: { label: string; ofLabel: string; text: string };
+  ratings: RatingRow[];
+}
+
+const { average, ratings } = Astro.props;
+
+const STAR = 'M10 1.8l2.5 5.2 5.7.7-4.2 3.9 1.1 5.6L10 14.4l-5.1 2.8 1.1-5.6-4.2-3.9 5.7-.7z';
+const positions = [1, 2, 3, 4, 5];
+const fill = (value: number, position: number) =>
+  value >= position ? 'full' : value >= position - 0.5 ? 'half' : 'empty';
+---
+
+<div class="rating" data-print-keep>
+  <svg class="rating__defs" aria-hidden="true" focusable="false">
+    <linearGradient id="rating-half-star">
+      <stop offset="50%" class="rating__stop-on"></stop>
+      <stop offset="50%" class="rating__stop-off"></stop>
+    </linearGradient>
+  </svg>
+
+  <p class="rating__total">
+    <span class="rating__score" aria-hidden="true">{average.label}</span>
+    <span class="rating__of" aria-hidden="true">{average.ofLabel}</span>
+    <span class="visually-hidden">{average.text}</span>
+  </p>
+
+  <dl class="rating__rows">
+    {
+      ratings.map((rating) => (
+        <div class="rating__row" data-rating={rating.key}>
+          <dt class="rating__label">{rating.label}</dt>
+          <dd>
+            <span class="rating__stars" role="img" aria-label={rating.valueText}>
+              {positions.map((position) => (
+                <svg class={`rating__star rating__star--${fill(rating.value, position)}`} viewBox="0 0 20 20" aria-hidden="true">
+                  <path d={STAR} />
+                </svg>
+              ))}
+            </span>
+          </dd>
+        </div>
+      ))
+    }
+  </dl>
+</div>
+
+<style>
+  .rating {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    padding-block: var(--space-md);
+    border-block: var(--border-width) solid var(--color-border);
+  }
+
+  .rating__defs {
+    position: absolute;
+    width: 0;
+    height: 0;
+  }
+
+  .rating__stop-on {
+    stop-color: var(--color-star-filled);
+  }
+
+  .rating__stop-off {
+    stop-color: var(--color-star-empty);
+  }
+
+  .rating__total {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: var(--rating-total-size);
+    height: var(--rating-total-size);
+    border-radius: var(--radius-pill);
+    background: var(--color-brand);
+    color: var(--color-on-brand);
+    box-shadow: var(--shadow-pop);
+  }
+
+  .rating__score {
+    font-family: var(--font-heading);
+    font-variation-settings: var(--font-variation-heading);
+    font-size: 2.125rem;
+    font-weight: var(--font-weight-extrabold);
+    line-height: 1;
+  }
+
+  .rating__of {
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: var(--letter-spacing-label);
+    line-height: var(--line-height-label);
+  }
+
+  .rating__rows {
+    display: grid;
+    gap: var(--space-xs);
+  }
+
+  .rating__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-xs) var(--space-md);
+  }
+
+  .rating__label {
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-small);
+    letter-spacing: var(--letter-spacing-label);
+    text-transform: lowercase;
+  }
+
+  .rating__stars {
+    display: inline-flex;
+    gap: 2px;
+  }
+
+  .rating__star {
+    display: block;
+    width: var(--star-size);
+    height: var(--star-size);
+  }
+
+  .rating__star path {
+    stroke-width: 2;
+    stroke-linejoin: round;
+  }
+
+  .rating__star--full path {
+    fill: var(--color-star-filled);
+    stroke: var(--color-star-filled);
+  }
+
+  .rating__star--half path {
+    fill: url(#rating-half-star);
+    stroke: url(#rating-half-star);
+  }
+
+  .rating__star--empty path {
+    fill: var(--color-star-empty);
+    stroke: var(--color-star-empty);
+  }
+
+  @media (min-width: 30rem) {
+    .rating {
+      gap: var(--space-lg);
+    }
+  }
+</style>

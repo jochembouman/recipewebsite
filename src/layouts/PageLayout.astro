@@ -12,7 +12,7 @@ const { width = 'content', ...layoutProps } = Astro.props;
 
 <BaseLayout {...layoutProps}>
   <Container width={width} class="page">
-    <Stack gap="2xl">
+    <Stack gap="3xl">
       <slot />
     </Stack>
   </Container>
@@ -20,6 +20,6 @@ const { width = 'content', ...layoutProps } = Astro.props;
 
 <style>
   .page {
-    padding-block: var(--space-xl) var(--space-2xl);
+    padding-block: var(--space-2xl) var(--space-xl);
   }
 </style>

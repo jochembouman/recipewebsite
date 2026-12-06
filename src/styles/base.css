@@ -19,7 +19,9 @@ body {
   background: var(--color-bg);
   color: var(--color-text);
   font-family: var(--font-body);
-  font-size: var(--text-md);
+  font-variation-settings: var(--font-variation-body);
+  font-size: var(--text-body);
+  font-weight: var(--font-weight-regular);
   line-height: var(--line-height-body);
 }
 
@@ -34,25 +36,36 @@ h4 {
   margin: 0;
   color: var(--color-heading);
   font-family: var(--font-heading);
+  font-variation-settings: var(--font-variation-heading);
   font-weight: var(--font-weight-bold);
-  line-height: var(--line-height-tight);
 }
 
 h1 {
-  font-size: var(--text-3xl);
+  font-weight: var(--font-weight-extrabold);
+  font-size: var(--text-heading-xl);
+  line-height: var(--line-height-display);
+  letter-spacing: var(--letter-spacing-display);
+  text-shadow: var(--shadow-name);
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 
 h2 {
-  font-size: var(--text-2xl);
+  font-size: var(--text-heading);
+  line-height: var(--line-height-heading);
+  letter-spacing: var(--letter-spacing-heading);
 }
 
 h3 {
-  font-size: var(--text-xl);
+  font-size: var(--text-card);
+  line-height: var(--line-height-card);
 }
 
 p,
 ul,
 ol,
+dl,
+dd,
 figure {
   margin: 0;
 }
@@ -70,6 +83,11 @@ a {
 
 a:hover {
   color: var(--color-link-hover);
+}
+
+::selection {
+  background: var(--color-highlight);
+  color: var(--ink);
 }
 
 button,
