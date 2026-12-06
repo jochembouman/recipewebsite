@@ -42,7 +42,7 @@ ingredients:
       - name: Rijst
 note: "Kan buikspek aan toegevoegd worden of andere groente. Lijkt me ook lekker met korean ricecakes. Inspiratie: https://youtube.com/shorts/cwm59bZXCuQ?si=zrVX2zpxgZ61Zp7m"
 image: ./foto.jpg
-imageAlt: Kimchi Jiggae (kimchi stoof)
+imageAlt: Kimchi stoof met blokjes tofu, kimchi, bosui en sesamzaad in een gestreepte kom, met een kommetje rijst ernaast
 tags:
   diet:
     - vegetarian
