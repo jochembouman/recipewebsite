@@ -9,16 +9,29 @@ servings:
   unit: persons
 ingredients:
   - items:
-      - name: Een pak spekjes
-      - name: Een grote bak champignons
+      - amount: 1
+        unit: pak
+        name: spekjes
+      - amount: 1
+        unit: grote bak
+        name: champignons
       - amount: 300
         unit: g
         name: penne
-      - name: Een grote witte ui, of twee kleine
-      - name: Twee teentjes knoflook
-      - name: Vier blokjes bevroren spinazie
-      - name: Een pakje kookroom
-      - name: Klontje boter
+      - amount: 1
+        name: grote witte ui
+        note: of 2 kleine
+      - amount: 2
+        name: teentjes knoflook
+      - amount: 4
+        unit: blokjes
+        name: bevroren spinazie
+      - amount: 1
+        unit: pakje
+        name: kookroom
+      - amount: 1
+        unit: klontje
+        name: boter
       - name: "Optioneel: prei, doperwten"
 ---
 

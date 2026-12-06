@@ -21,7 +21,7 @@ ingredients:
         note: in vieren of plakken gesneden
       - amount: 15
         unit: ml
-        name: olijfolie (1 el)
+        name: olijfolie
       - amount: 25
         unit: g
         name: boter
@@ -29,13 +29,13 @@ ingredients:
         unit: g
         name: bloem
       - amount: 2
-        name: sjalotten (ca. 80 g)
+        name: sjalotten
         note: fijngesnipperd
       - amount: 1
-        name: wortel (ca. 100 g)
+        name: wortel
         note: in kleine blokjes
       - amount: 2
-        name: stengels bleekselderij (ca. 80 g)
+        name: stengels bleekselderij
         note: in kleine blokjes
       - amount: 400
         unit: ml
@@ -49,7 +49,9 @@ ingredients:
       - amount: 50
         unit: ml
         name: room (optioneel)
-      - name: Een scheutje citroensap
+      - amount: 1
+        unit: scheutje
+        name: citroensap
       - name: Zout
       - name: Versgemalen zwarte peper
 ---

@@ -14,7 +14,9 @@ ingredients:
       - amount: 100
         unit: g
         name: suiker
-      - name: snufje zout
+      - amount: 1
+        unit: snufje
+        name: zout
       - amount: 237
         unit: ml
         name: volle melk

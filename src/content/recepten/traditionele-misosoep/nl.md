@@ -15,7 +15,9 @@ ingredients:
       - amount: 8
         unit: eetlepels
         name: miso
-      - name: groot stuk kombu
+      - amount: 1
+        unit: groot stuk
+        name: kombu
       - amount: 20
         unit: g
         name: bonito flakes
@@ -23,7 +25,9 @@ ingredients:
         name: pak verse tofu
       - amount: 1
         name: pakje bos ui
-      - name: scheutje soja saus
+      - amount: 1
+        unit: scheutje
+        name: sojasaus
       - name: "optioneel: gedroogd zeewier"
 image: ./foto.jpg
 imageAlt: Traditionele Misosoep

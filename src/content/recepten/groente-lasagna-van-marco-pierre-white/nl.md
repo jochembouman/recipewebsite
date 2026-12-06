@@ -24,12 +24,29 @@ ingredients:
       - amount: 500
         unit: ml
         name: passata
-      - name: "Bechamel: 50g bloem, 50g boter, 500ml melk, snufje zout en nootmuskaat (kan iets minder in hoeveelheid)"
-      - name: Groot stuk parmezaan of pecorino
+      - amount: 1
+        unit: groot stuk
+        name: parmezaan of pecorino
       - amount: 500
         unit: g
         name: lasagnabladen (niet verse)
       - name: "Optioneel: droge kruiden (tijm, rozemarijn, oregano), tomatenpuree, rode wijn, chilivlokken"
+  - group: Bechamel
+    items:
+      - amount: 50
+        unit: g
+        name: bloem
+        note: de bechamel mag ook iets minder zijn
+      - amount: 50
+        unit: g
+        name: boter
+      - amount: 500
+        unit: ml
+        name: melk
+      - amount: 1
+        unit: snufje
+        name: zout
+      - name: nootmuskaat
 equipment:
   - Rasp
   - ovenschalen

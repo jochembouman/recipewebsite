@@ -11,8 +11,13 @@ ingredients:
   - items:
       - amount: 1
         name: blik artisjokken
-      - name: een halve citroen
-      - name: een derde tot een half stuk pecorino/grana padano/parmezaan
+      - amount: 0.5
+        name: citroen
+        note: het sap
+      - amount: 0.5
+        unit: stuk
+        name: pecorino, grana padano of parmezaan
+        note: of iets minder, naar smaak
       - name: olijfolie
       - name: "optioneel: chilivlokken"
 equipment:

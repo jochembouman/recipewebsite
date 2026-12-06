@@ -35,7 +35,9 @@ ingredients:
       - amount: 100
         unit: ml
         name: olie
-      - name: Sap van 15 limoenen
+      - amount: 15
+        name: limoenen
+        note: het sap
       - name: Zout naar smaak
       - name: MSG naar smaak
       - amount: 100
@@ -50,7 +52,9 @@ ingredients:
         unit: g
         name: verse koriander
         note: fijngehakt
-      - name: Sap en rasp van 2 limoenen
+      - amount: 2
+        name: limoenen
+        note: sap en rasp
       - name: Zout naar smaak
 note: Aji amarillo kan ook vervangen worden door madame-jeanettepeper. Zorg dan wel dat je ¾ peper gebruikt.
 ---

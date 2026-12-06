@@ -75,7 +75,7 @@ const { id, groups, locale } = Astro.props;
 
   .ingredient {
     display: grid;
-    grid-template-columns: var(--ingredient-amount-width) 1fr;
+    grid-template-columns: var(--ingredient-amount-width) minmax(0, 1fr);
     gap: var(--space-xs);
     padding-block: var(--space-xs);
     border-bottom: var(--border-width) solid var(--color-border);
@@ -92,6 +92,12 @@ const { id, groups, locale } = Astro.props;
     font-family: var(--font-mono);
     font-size: var(--text-amount);
     font-weight: var(--font-weight-medium);
+  }
+
+  .ingredient__name {
+    overflow-wrap: break-word;
+    hyphens: auto;
+    hyphenate-limit-chars: 10 4 4;
   }
 
   .ingredient__note {

@@ -23,13 +23,19 @@ ingredients:
       - amount: 4
         unit: theelepels
         name: sojasaus
-      - name: "pakje tom yum van de toko (iets zoals dit: https://dunyong.com/nl/products/frozen-tom-yum-herbs-bua-luang-114g?_pos=6&_sid=3654a18bd&_ss=r , met chilis, galangal, limoenblad en limoengras"
+      - amount: 1
+        unit: pakje
+        name: tom yum-kruiden (diepvries, toko)
+        note: bijv. Bua Luang, met chilis, galangal, limoenblad en citroengras
       - amount: 4
         name: eieren
       - amount: 4
         unit: kopjes
         name: rijst (bij voorkeur pandan)
-      - name: pak tempeh (kan ook vervangen worden door kippendijen)
+      - amount: 1
+        unit: pak
+        name: tempeh
+        note: of kippendijen
       - name: "optioneel: sambal, gebakken uitjes, gepekelde komkommer, kroepoek, bosui, limoen"
       - amount: 2
         unit: theelepels

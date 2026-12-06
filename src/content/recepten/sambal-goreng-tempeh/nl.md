@@ -9,8 +9,10 @@ course: side-salad
 date: 2026-10-25
 ingredients:
   - items:
-      - amount: 1
-        name: blok tempeh (250g)
+      - amount: 250
+        unit: g
+        name: tempeh
+        note: 1 blok
       - amount: 1
         name: sjalot
       - amount: 2

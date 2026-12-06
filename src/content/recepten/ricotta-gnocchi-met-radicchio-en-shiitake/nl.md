@@ -14,7 +14,10 @@ ingredients:
         unit: g
         name: ricotta
         note: uitgelekt
-      - name: 40 g 00-bloem, plus extra om te bestuiven
+      - amount: 40
+        unit: g
+        name: 00-bloem
+        note: plus extra om te bestuiven
       - amount: 2
         name: eierdooiers
       - amount: 6
@@ -55,7 +58,10 @@ ingredients:
       - amount: 10
         unit: ml
         name: sherryazijn
-      - name: Boter, om in te bakken (ca. 25 g voor het bakken van de shiitake, 10 g voor de saus en 15 g bij het opwarmen van de gnocchi)
+      - amount: 50
+        unit: g
+        name: boter
+        note: "om in te bakken: de helft voor de shiitake, de rest voor de saus en de gnocchi"
       - amount: 500
         unit: g
         name: verse shiitake
@@ -67,7 +73,9 @@ ingredients:
         unit: g
         name: geraspte fiore sardo of milde pecorino
         note: plus extra om af te werken
-      - name: Een scheutje citroensap
+      - amount: 1
+        unit: scheutje
+        name: citroensap
       - amount: 1
         name: takje tijm
         note: blaadjes geplukt

@@ -32,7 +32,28 @@ ingredients:
       - amount: 4
         unit: eetlepels
         name: ketjap
-      - name: "saté saus: 6 eetlepels pindakaas zonder stukjes, sap van halve citroen, 4 eetlepels ketjap, 2 eetlepels sambal oelek, zwarte peper, 2 theelepels korianderpoeder, 1 theelepel komijnpoeder"
+  - group: Satésaus
+    items:
+      - amount: 6
+        unit: eetlepels
+        name: pindakaas
+        note: zonder stukjes
+      - amount: 0.5
+        name: citroen
+        note: het sap
+      - amount: 4
+        unit: eetlepels
+        name: ketjap
+      - amount: 2
+        unit: eetlepels
+        name: sambal oelek
+      - name: zwarte peper
+      - amount: 2
+        unit: theelepels
+        name: korianderpoeder
+      - amount: 1
+        unit: theelepel
+        name: komijnpoeder
 equipment:
   - BBQ met kolen
 note: Recept van Ali, bedankt!

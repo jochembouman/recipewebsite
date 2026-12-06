@@ -13,7 +13,10 @@ ingredients:
         unit: gr
         name: koreaanse ricecakes (tteokbokki)
         note: te koop bij de toko
-      - name: ± 1,4 kg kip (1 hele kip, of 4 filets, 2 dijen, 2 drumsticks en 2 vleugels)
+      - amount: 1.4
+        unit: kg
+        name: kip
+        note: 1 hele kip, of 4 filets, 2 dijen, 2 drumsticks en 2 vleugels
       - amount: 125
         unit: ml
         name: mirin

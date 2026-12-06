@@ -12,7 +12,9 @@ ingredients:
         name: bakken romatomaten
       - amount: 2
         name: sjalotten
-      - name: pakje bieslook
+      - amount: 1
+        unit: pakje
+        name: bieslook
       - amount: 1
         unit: theelepel
         name: ketchup

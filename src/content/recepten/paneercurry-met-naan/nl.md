@@ -62,7 +62,7 @@ ingredients:
         note: plus extra om te bestuiven
       - amount: 7
         unit: g
-        name: instantgist (1 zakje)
+        name: instantgist
       - amount: 1
         unit: tl
         name: suiker

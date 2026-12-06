@@ -29,7 +29,8 @@ ingredients:
       - name: sesamolie
       - amount: 80
         unit: ml
-        name: mat-ganjang (60g sojasaus met 20g bruine suiker en scheutje water)
+        name: mat-ganjang
+        note: "zelf maken: 3 delen sojasaus op 1 deel bruine suiker, met een scheutje water"
       - name: "optioneel: enoki paddestoelen"
 image: ./foto.jpg
 imageAlt: Koreaanse rijstcakes met paddenstoelen in sojasaus, bedekt met bosui en sesamzaad in een gestreepte kom

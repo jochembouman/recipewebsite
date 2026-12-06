@@ -21,15 +21,24 @@ ingredients:
         name: rode uien
       - amount: 1
         name: blikje olijven
-      - name: zak spinazie
+      - amount: 1
+        unit: zak
+        name: spinazie
       - amount: 2
         name: pakken pita’s
       - amount: 6
         name: teentjes knoflook
-      - name: bosje peterselie
+      - amount: 1
+        unit: bosje
+        name: peterselie
       - name: tahini
       - name: citroensap
-      - name: 1 theelepel komijn, 1 theelepel korianderpoeder
+      - amount: 1
+        unit: theelepel
+        name: komijn
+      - amount: 1
+        unit: theelepel
+        name: korianderpoeder
       - name: pittige saus (sriracha bijvoorbeeld)
       - name: "optioneel: augurken, kappertjes, sumac uien, ingelegde bloemkool wat je wil!"
 equipment:

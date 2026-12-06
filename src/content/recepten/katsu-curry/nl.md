@@ -18,7 +18,9 @@ ingredients:
         name: grote aardappels
       - amount: 3
         name: knoflookkloven
-      - name: blokje gember
+      - amount: 1
+        unit: blokje
+        name: gember
       - amount: 1
         name: appel
       - amount: 1.5
@@ -33,8 +35,12 @@ ingredients:
         unit: eetlepel
         name: ketchup
       - amount: 1
-        name: pakje Japanese Golden curry (https://www.ah.nl/producten/product/wi574929/s-en-b-golden-curry-japanese-mix-hot)
-      - name: 1 (vega) schnitzel per persoon (kan je eventueel zelf maken)
+        unit: pakje
+        name: Japanse Golden Curry
+        note: bijv. S&B Golden Curry, te koop bij AH
+      - amount: 5
+        name: (vega) schnitzels
+        note: 1 per persoon, eventueel zelfgemaakt
       - amount: 500
         unit: g
         name: rijst

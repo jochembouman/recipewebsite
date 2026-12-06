@@ -48,9 +48,13 @@ h1 {
   text-shadow: var(--shadow-name);
   overflow-wrap: break-word;
   hyphens: auto;
+  /* Even line lengths; only hyphenate words of 10+ letters, keeping at least 4 letters on each side. */
+  text-wrap: balance;
+  hyphenate-limit-chars: 10 4 4;
 }
 
 h2 {
+  text-wrap: balance;
   font-size: var(--text-heading);
   line-height: var(--line-height-heading);
   letter-spacing: var(--letter-spacing-heading);

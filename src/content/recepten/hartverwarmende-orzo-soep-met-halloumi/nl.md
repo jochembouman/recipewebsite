@@ -14,7 +14,9 @@ ingredients:
         name: orzo
       - amount: 2
         name: pakjes halloumi
-      - name: Een bos winterpenen
+      - amount: 1
+        unit: bos
+        name: winterpenen
       - amount: 1
         name: bleekselderij
       - amount: 3

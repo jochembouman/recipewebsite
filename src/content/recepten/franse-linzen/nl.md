@@ -24,7 +24,9 @@ ingredients:
       - name: verse tijm
       - name: beetje witte wijn
       - name: groente bouillon
-      - name: twee theelepels mosterd
+      - amount: 2
+        unit: theelepels
+        name: mosterd
       - amount: 1
         unit: eetlepel
         name: rode wijn azijn

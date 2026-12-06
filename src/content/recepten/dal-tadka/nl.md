@@ -24,10 +24,32 @@ ingredients:
       - amount: 2
         name: rode pepers
       - name: Boter (liefst ghee)
-      - name: "Droge kruiden: kurkuma, (kashmiri) chilipoeder, komijn, korianderzaad, mosterdzaad, garam masala, paprikapoeder"
       - name: Gedroogde fenegriek
       - name: Curry bladeren
       - name: Limoen
+  - group: Droge kruiden
+    items:
+      - amount: 1
+        unit: theelepel
+        name: kurkuma
+      - amount: 1
+        unit: theelepel
+        name: (kashmiri) chilipoeder
+      - amount: 1
+        unit: theelepel
+        name: komijn
+      - amount: 1
+        unit: theelepel
+        name: korianderzaad
+      - amount: 1
+        unit: theelepel
+        name: mosterdzaad
+      - amount: 1
+        unit: theelepel
+        name: garam masala
+      - amount: 1
+        unit: theelepel
+        name: paprikapoeder
   - group: Optioneel
     items:
       - name: "Serveren met: naan en/of witte rijst"

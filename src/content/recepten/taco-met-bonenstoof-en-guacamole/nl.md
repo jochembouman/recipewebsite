@@ -9,7 +9,9 @@ servings:
   unit: persons
 ingredients:
   - items:
-      - name: Twee pakken medium grote tortilla’s
+      - amount: 2
+        unit: pakken
+        name: middelgrote tortilla’s
       - amount: 2
         name: blikken kidneybonen
       - amount: 1
@@ -28,7 +30,9 @@ ingredients:
       - name: La Morena Mexican Chipotle Pepers
       - amount: 2
         name: avocado’s
-      - name: Bakje Creme fraiche
+      - amount: 1
+        unit: bakje
+        name: crème fraîche
       - name: Jalapeno’s
       - name: "Optioneel: tomatensalsa"
 tags:

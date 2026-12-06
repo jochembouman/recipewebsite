@@ -9,8 +9,9 @@ servings:
   unit: persons
 ingredients:
   - items:
-      - amount: 1
-        name: pakje ramen noedels (voor 4 personen, ongeveer 500g)
+      - amount: 500
+        unit: g
+        name: ramennoedels
       - amount: 2
         name: baby paksoi’s (of shanghai paksoi / boksoi)
       - amount: 8

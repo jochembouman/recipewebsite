@@ -24,10 +24,16 @@ ingredients:
         name: trassi
       - amount: 2
         name: tomaten in blokjes gesneden
-      - name: klein blikje tomatenpuree (70 gram)
+      - amount: 70
+        unit: g
+        name: tomatenpuree
+        note: 1 klein blikje
       - amount: 2
         name: blaadjes kaffir lime
-      - name: schijfje gula djawa of palm suiker (60 gram)
+      - amount: 60
+        unit: g
+        name: gula djawa of palmsuiker
+        note: 1 schijfje
 equipment:
   - keukenrol
 image: ./foto.jpg

@@ -12,18 +12,24 @@ ingredients:
       - amount: 2
         name: platen
       - name: Hindoestaanse masala (te koop bij AH)
-      - name: Twee aardappels
-      - name: Twee uien
+      - amount: 2
+        name: aardappels
+      - amount: 2
+        name: uien
       - amount: 4
         name: teentjes knoflook.
       - amount: 120
         unit: g
         name: sperziebonen of kousenband
       - name: Komijn
-      - name: Bouillonblokje
+      - amount: 1
+        name: bouillonblokje
       - name: Tomatenpuree
-      - name: Een pak tempeh
-      - name: "Madam jeanette sambal, bijvoorbeeld: https://www.ah.nl/producten/product/wi460781/faja-lobi-madam-jeanette-sambal"
+      - amount: 1
+        unit: pak
+        name: tempeh
+      - name: madame jeanette-sambal
+        note: bijv. van Faja Lobi
 image: ./foto.jpg
 imageAlt: Vega Roti
 tags:

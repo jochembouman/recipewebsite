@@ -54,6 +54,10 @@ const noteParagraphs = data.note?.split(/\n\s*\n/) ?? [];
 
 const courseHref = localizedPath(lang, `menu/${data.course}`);
 const courseLabel = t(`courses.${data.course}`);
+
+// Long titles, or titles with a long compound word, get a smaller size so they wrap less awkwardly.
+const longestWord = Math.max(...data.title.split(/\s+/).map((word) => word.length));
+const isLongTitle = data.title.length > 30 || longestWord >= 13;
 ---
 
 <PageLayout
@@ -72,7 +76,7 @@ const courseLabel = t(`courses.${data.course}`);
       {data.draft && <Notice lang={lang}>{t('recipe.draftNotice')}</Notice>}
       {isFallback && <Notice lang={lang}>{t('recipe.fallbackNotice', { language: t(`recipe.fallbackLanguage.${contentLang}`) })}</Notice>}
       <div lang={lang}><TagList tags={tagLabels(recipe, t, locale)} /></div>
-      <h1>{data.title}</h1>
+      <h1 class:list={['recipe__title', { 'recipe__title--long': isLongTitle }]}>{data.title}</h1>
       {data.description && <p class="recipe__description">{data.description}</p>}
       {
         averageLabel && ratings.length > 0 && (
@@ -204,6 +208,10 @@ const courseLabel = t(`courses.${data.course}`);
     grid-area: intro;
   }
 
+  .recipe__title--long {
+    font-size: var(--text-heading-lg);
+  }
+
   .recipe__photo {
     grid-area: photo;
   }
@@ -227,7 +235,7 @@ const courseLabel = t(`courses.${data.course}`);
 
   @media (min-width: 56rem) {
     .recipe {
-      grid-template-columns: 5fr 6fr;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
       grid-template-areas:
         'intro ingredients'
         'rule rule'

@@ -35,7 +35,10 @@ ingredients:
         name: eieren geklutst
       - amount: 3
         name: handjes taugé
-      - name: 500 gram tofu (1 pakje) in blokjes van 2 bij 2 cm (optioneel even in de airfryer voor een beetje een crispy randje)
+      - amount: 500
+        unit: gram
+        name: tofu
+        note: in blokjes van 2 × 2 cm; eventueel even in de airfryer voor een krokant randje
       - name: pinda's gehakt
       - name: limoen
 note: |-

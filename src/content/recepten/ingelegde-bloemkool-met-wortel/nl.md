@@ -31,9 +31,16 @@ ingredients:
       - amount: 1
         name: hele bloemkool
         note: in kleine roosjes gesneden
-      - name: Klein winterpeen, in langwerpige reepjes gesneden
-      - name: Water 300 ml
-      - name: Natuurazijn 300 ml, moet 1:1 verhouding met water
+      - amount: 1
+        name: kleine winterpeen
+        note: in langwerpige reepjes gesneden
+      - amount: 300
+        unit: ml
+        name: water
+      - amount: 300
+        unit: ml
+        name: natuurazijn
+        note: evenveel als het water
       - amount: 1
         unit: theelepel
         name: zout
