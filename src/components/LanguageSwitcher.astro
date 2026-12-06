@@ -44,7 +44,6 @@ const { label, links } = Astro.props;
     padding: var(--space-3xs);
     border: var(--border-width) solid var(--color-border);
     border-radius: var(--radius-pill);
-    background: var(--color-surface);
     list-style: none;
   }
 
@@ -52,21 +51,24 @@ const { label, links } = Astro.props;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: var(--tap-target);
-    min-height: calc(var(--tap-target) - 2 * var(--space-3xs));
+    min-width: var(--button-height);
+    min-height: var(--button-height);
     border-radius: var(--radius-pill);
     color: var(--color-text-muted);
-    font-size: var(--text-sm);
-    font-weight: var(--font-weight-bold);
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: var(--letter-spacing-label);
+    line-height: var(--line-height-label);
     text-decoration: none;
   }
 
   .language-switcher__link:hover {
-    color: var(--color-heading);
+    color: var(--color-text);
   }
 
   .language-switcher__link[aria-current='true'] {
-    background: var(--color-accent);
-    color: var(--color-on-accent);
+    background: var(--color-brand-soft);
+    color: var(--color-on-brand-soft);
   }
 </style>

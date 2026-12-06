@@ -54,7 +54,7 @@ node scripts/import-kookboek.mjs --only kimchi  # één recept, zonder rapport
 
 ## Foto's klaarzetten
 
-- Verklein de foto tot **ongeveer 1200 px breed** (liggend, bij voorkeur 3:2) en sla hem op als JPG. Op een Mac kan dat met Voorvertoning (Extra → Pas grootte aan), op Windows met Foto's of Paint (Formaat wijzigen).
+- Verklein de foto tot **ongeveer 1200 px breed** en sla hem op als JPG. De site toont foto's **staand in 4:5** (op de receptpagina en in de overzichten) en snijdt de randen bij; zet het gerecht dus in het midden. Op een Mac kan dat met Voorvertoning (Extra → Pas grootte aan), op Windows met Foto's of Paint (Formaat wijzigen).
 - Astro maakt bij het bouwen automatisch kleinere varianten en WebP-versies, dus de originele foto hoeft niet extra gecomprimeerd te worden.
 - Schrijf bij `imageAlt` in een zin wat er op de foto te zien is.
 
@@ -66,7 +66,8 @@ node scripts/import-kookboek.mjs --only kimchi  # één recept, zonder rapport
 
 ## Vormgeving
 
-- Alle kleuren, lettertypes, spacing, afrondingen en schaduwen staan als CSS-variabelen in `src/styles/tokens.css`. Het huidige matchagroene kleurenschema is een placeholder.
+- De vormgeving volgt het design system **ja recipes** (crème, olijfgroen met roze harde schaduwen, Fraunces voor koppen en tekst, DM Mono voor details en het Gluten-logo). Alle kleuren, lettertypes, spacing en afrondingen staan als CSS-variabelen in `src/styles/tokens.css`; het eerste blok draagt dezelfde namen als `tokens.json` van het design system, zodat je een update één op één kunt overnemen.
+- De lettertypes komen van Google Fonts en worden geladen in `src/layouts/BaseLayout.astro`.
 - Componenten in `src/components/` gebruiken alleen die variabelen. Componenten in `src/components/layout/` regelen alleen de positie (stapelen, rijen, rasters), niet het uiterlijk.
 - Printweergave staat in `src/styles/print.css`. Een element met het attribuut `data-print-hidden` wordt niet geprint.
 

@@ -5,21 +5,13 @@
 @media print {
   :root {
     --color-bg: #fff;
-    --color-surface: #fff;
-    --color-surface-muted: #fff;
+    --color-panel: #fff;
     --color-text: #000;
     --color-text-muted: #333;
     --color-heading: #000;
     --color-link: #000;
-    --color-tag-bg: #fff;
-    --color-tag-text: #000;
-    --color-notice-bg: #fff;
-    --shadow-sm: none;
-    --shadow-md: none;
-    --shadow-lg: none;
-    --text-3xl: 1.75rem;
-    --text-2xl: 1.25rem;
-    --text-xl: 1.125rem;
+    --text-heading-xl: 1.75rem;
+    --text-heading: 1.25rem;
   }
 
   @page {
@@ -32,6 +24,16 @@
 
   body {
     font-size: 11pt;
+  }
+
+  /* No pink shadows on paper. */
+  * {
+    text-shadow: none !important;
+  }
+
+  .tag--solid,
+  .rating__total {
+    box-shadow: none !important;
   }
 
   a {
@@ -56,8 +58,9 @@
     break-inside: avoid;
   }
 
-  img {
-    max-height: 8cm;
-    width: auto;
+  /* Keep the green of the rating circle, tags and step numbers. */
+  * {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
   }
 }

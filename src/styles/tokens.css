@@ -1,76 +1,109 @@
 /*
  * Design tokens: the single source of truth for how the site looks.
- * Components only use the semantic tokens (second block), never raw values.
- * To restyle the site, change the values here; to rebrand, start with the palette.
- *
- * Placeholder theme: calm matcha / pistachio green. Will be replaced by the design system.
+ * The values come from the ja recipes design system (ja-recipes-design-system/tokens.json, version 7).
+ * The first block keeps the design system's own names, so an update can be copied over as is.
+ * Components only use the semantic tokens below it, never raw values.
  */
 
 :root {
-  /* ---------- Palette (primitives) ---------- */
-  --palette-matcha-50: #f6f8f1;
-  --palette-matcha-100: #ebf0df;
-  --palette-matcha-200: #d9e4c3;
-  --palette-matcha-300: #bfd29c;
-  --palette-matcha-500: #7f9a4f;
-  --palette-matcha-600: #5c7a2e;
-  --palette-matcha-700: #45601f;
-  --palette-matcha-800: #334818;
-  --palette-matcha-900: #1f2b12;
-  --palette-pistachio-100: #eef3e0;
-  --palette-pistachio-200: #dfe9c6;
-  --palette-neutral-0: #ffffff;
-  --palette-neutral-200: #d5d9cc;
-  --palette-neutral-600: #545c4b;
-  --palette-neutral-900: #1d2219;
-  --palette-gold-500: #8a6a12;
+  /* ---------- Design system colours ---------- */
+  --surface: #f6f0e4;
+  --surface-paper: #fcf8f0;
+  --line: #e0d8c6;
+  --ink: #1a1b12;
+  --ink-muted: #64614f;
+  --olive: #888d2a;
+  --olive-deep: #565a14;
+  --olive-light: #e4e3b8;
+  --pink: #f4a3c0;
+  --pink-light: #fbdde8;
 
   /* ---------- Semantic colours ---------- */
-  --color-bg: var(--palette-matcha-50);
-  --color-surface: var(--palette-neutral-0);
-  --color-surface-muted: var(--palette-pistachio-100);
-  --color-text: var(--palette-neutral-900);
-  --color-text-muted: var(--palette-neutral-600);
-  --color-heading: var(--palette-matcha-900);
-  --color-link: var(--palette-matcha-700);
-  --color-link-hover: var(--palette-matcha-900);
-  --color-border: var(--palette-neutral-200);
-  --color-border-strong: var(--palette-matcha-500);
-  --color-accent: var(--palette-matcha-700);
-  --color-accent-hover: var(--palette-matcha-800);
-  --color-on-accent: var(--palette-neutral-0);
-  --color-tag-bg: var(--palette-pistachio-200);
-  --color-tag-text: var(--palette-matcha-900);
-  --color-notice-bg: var(--palette-matcha-100);
-  --color-notice-border: var(--palette-matcha-300);
-  --color-notice-text: var(--palette-matcha-900);
-  --color-star-filled: var(--palette-matcha-600);
-  --color-star-empty: var(--palette-matcha-200);
-  --color-focus: var(--palette-gold-500);
-  --color-overlay: rgb(29 34 25 / 0.4);
+  --color-bg: var(--surface);
+  /* Inputs and panels that sit just above the background. */
+  --color-panel: var(--surface-paper);
+  --color-text: var(--ink);
+  --color-text-muted: var(--ink-muted);
+  --color-heading: var(--ink);
+  /* Green text below 24px is always olive-deep. */
+  --color-link: var(--olive-deep);
+  --color-link-hover: var(--ink);
+  --color-border: var(--line);
+  /* The one brand colour: logo, large blocks, one button per screen. Text on it is ink. */
+  --color-brand: var(--olive);
+  --color-on-brand: var(--ink);
+  /* Tags and small buttons. */
+  --color-brand-soft: var(--olive-light);
+  --color-on-brand-soft: var(--olive-deep);
+  --color-star-filled: var(--olive);
+  --color-star-empty: var(--olive-light);
+  --color-photo-placeholder: var(--olive-light);
+  --color-focus: var(--ink);
+  /* Pink is never text and never a fill behind text: only hard shadows and the highlighter. */
+  --color-highlight: var(--pink-light);
+
+  /* ---------- Shadows ---------- */
+  /* Always pink and hard: no blur, always to the bottom right. Never a soft grey shadow. */
+  /* Text shadow behind the logo and page titles; scales with the letter. */
+  --shadow-name: 0.05em 0.05em 0 var(--pink);
+  /* Box shadow on the rating circle and the solid tag. At most two per screen. */
+  --shadow-pop: 4px 4px 0 var(--pink);
 
   /* ---------- Typography ---------- */
-  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --font-heading: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  /*
+   * Gluten for the logo, Fraunces for headings and text, DM Mono for short details
+   * (amounts, step numbers, time, tags). Loaded in BaseLayout.
+   */
+  --font-logo: 'Gluten', 'Arial Rounded MT Bold', system-ui, sans-serif;
+  --font-body: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-heading: var(--font-body);
+  --font-mono: 'DM Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  /* Fraunces axes: calm in running text, extra soft and a bit quirky in headings. */
+  --font-variation-body: 'SOFT' 50, 'WONK' 0;
+  --font-variation-heading: 'SOFT' 100, 'WONK' 1;
 
+  --font-weight-light: 350;
   --font-weight-regular: 400;
   --font-weight-medium: 500;
+  --font-weight-semibold: 600;
   --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+  --font-weight-black: 900;
 
-  /* Fluid type scale: grows gently from phone to desktop. */
-  --text-xs: 0.8125rem;
-  --text-sm: 0.875rem;
-  --text-md: 1rem;
-  --text-lg: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
-  --text-xl: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
-  --text-2xl: clamp(1.5rem, 1.25rem + 1vw, 2rem);
-  --text-3xl: clamp(1.875rem, 1.4rem + 2vw, 2.75rem);
+  /* Text styles from the design system. The two largest shrink on small screens. */
+  --text-label: 0.75rem; /* 12px: tags and small buttons (DM Mono) */
+  --text-meta: 0.8125rem; /* 13px: time, servings, card metadata (DM Mono) */
+  --text-amount: 0.875rem; /* 14px: ingredient amounts (DM Mono) */
+  --text-small: 0.875rem; /* 14px: notes, captions */
+  --text-list: 1rem; /* 16px: ingredients and steps */
+  --text-card: 1.25rem; /* 20px: card titles */
+  --text-body: 1.125rem; /* 18px: running text */
+  --text-intro: 1.3125rem; /* 21px: intro under a title, italic */
+  --text-heading: 1.875rem; /* 30px: section headings */
+  --text-heading-xl: clamp(2.5rem, 1.7rem + 3.4vw, 4rem); /* 40px to 64px: page titles */
+  --text-logo: 1.75rem; /* 28px: logo in the header */
+  --text-logo-hero: clamp(4.5rem, 2.5rem + 9vw, 8rem); /* 72px to 128px: logo on the home page */
 
-  --line-height-tight: 1.2;
-  --line-height-body: 1.6;
-  --letter-spacing-wide: 0.04em;
+  --line-height-label: 1rem;
+  --line-height-small: 1.25rem;
+  --line-height-amount: 1.375rem;
+  --line-height-list: 1.5rem;
+  --line-height-card: 1.5rem;
+  --line-height-body: 1.8125rem;
+  --line-height-intro: 1.9375rem;
+  --line-height-heading: 1.1;
+  --line-height-display: 0.95;
+  --line-height-logo: 0.9;
+
+  --letter-spacing-display: -0.025em;
+  --letter-spacing-heading: -0.015em;
+  --letter-spacing-card: -0.01em;
+  --letter-spacing-logo: -0.02em;
+  --letter-spacing-meta: 0.02em;
+  --letter-spacing-label: 0.04em;
 
   /* ---------- Spacing ---------- */
+  /* xs, md, lg and 3xl are the design system's space-2, space-4, space-6 and space-16. */
   --space-3xs: 0.125rem;
   --space-2xs: 0.25rem;
   --space-xs: 0.5rem;
@@ -79,34 +112,33 @@
   --space-lg: 1.5rem;
   --space-xl: 2rem;
   --space-2xl: 3rem;
-  --space-3xl: 4.5rem;
+  --space-3xl: 4rem;
 
   /* ---------- Shape ---------- */
-  --radius-sm: 0.25rem;
-  --radius-md: 0.5rem;
-  --radius-lg: 1rem;
+  /* No frames around cards: the photo is the card. Shadows: see above, pink only. */
+  --radius-md: 0.75rem;
   --radius-pill: 999px;
   --border-width: 1px;
   --focus-ring-width: 3px;
   --focus-ring-offset: 2px;
 
-  /* ---------- Elevation ---------- */
-  --shadow-sm: 0 1px 2px rgb(31 43 18 / 0.08);
-  --shadow-md: 0 4px 12px rgb(31 43 18 / 0.1);
-  --shadow-lg: 0 12px 32px rgb(31 43 18 / 0.16);
+  /* ---------- Components ---------- */
+  --tag-padding: 0.375rem 0.75rem;
+  --button-height: 2.25rem;
+  --rating-total-size: 5.5rem;
+  --step-marker-size: 1.75rem;
+  --star-size: 1.125rem;
+  /* Fits the longest amount, such as "1½ theelepels", on one line in DM Mono. */
+  --ingredient-amount-width: 7rem;
+  --tap-target: 2.75rem;
 
   /* ---------- Layout ---------- */
-  --content-width: 72rem;
+  --content-width: 60rem;
   --reading-width: 42rem;
-  --page-gutter: var(--space-md);
-  --card-min-width: 15rem;
-  --nav-panel-width: min(20rem, 85vw);
-  --header-height: 3.5rem;
-  --star-size: 1.125rem;
-  --icon-size: 1.5rem;
-  --tap-target: 2.75rem;
-  --z-header: 10;
-  --z-nav: 20;
+  /* The method runs in one column, no wider than this. */
+  --step-list-width: 38.75rem;
+  --page-gutter: var(--space-lg);
+  --z-skip-link: 10;
 
   /* ---------- Motion ---------- */
   --duration-fast: 120ms;
@@ -116,7 +148,7 @@
 
 @media (min-width: 48rem) {
   :root {
-    --page-gutter: var(--space-xl);
+    --page-gutter: var(--space-2xl);
   }
 }
 

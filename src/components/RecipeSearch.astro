@@ -45,7 +45,7 @@ const { label, placeholder, resultsHeading, countTemplate, countOneTemplate, noR
   <p class="visually-hidden" aria-live="polite" data-search-status></p>
 
   <ContentSection id="search-results" heading={resultsHeading} hidden data-search-results>
-    <Grid as="ul">
+    <Grid as="ul" columns={2} columnsWide={3} gap="md" rowGap="lg">
       <slot />
     </Grid>
     <p class="recipe-search__empty" data-search-empty hidden>{noResults}</p>
@@ -62,24 +62,30 @@ const { label, placeholder, resultsHeading, countTemplate, countOneTemplate, noR
   .recipe-search__form {
     display: flex;
     flex-direction: column;
-    gap: var(--space-2xs);
+    gap: var(--space-xs);
+    max-width: var(--reading-width);
   }
 
   .recipe-search__label {
+    font-family: var(--font-mono);
+    font-size: var(--text-meta);
     font-weight: var(--font-weight-medium);
+    letter-spacing: var(--letter-spacing-meta);
+    line-height: var(--line-height-small);
   }
 
   .recipe-search__input {
     width: 100%;
-    min-height: var(--tap-target);
-    padding: var(--space-xs) var(--space-md);
-    border: var(--border-width) solid var(--color-border-strong);
+    min-height: 3rem;
+    padding: 0 var(--space-lg);
+    border: var(--border-width) solid var(--color-border);
     border-radius: var(--radius-pill);
-    background: var(--color-surface);
+    background: var(--color-panel);
   }
 
   .recipe-search__input::placeholder {
     color: var(--color-text-muted);
+    opacity: 1;
   }
 
   .recipe-search__empty {

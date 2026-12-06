@@ -2,9 +2,7 @@
 import '../styles/global.css';
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
-import type { NavSection } from '../components/NavMenu.astro';
 import { alternatesFor, defaultLang, languages, locales, localizedPath, useTranslations, type Lang } from '../i18n/utils';
-import { courses } from '../lib/taxonomy';
 
 interface Props {
   lang: Lang;
@@ -42,16 +40,7 @@ const normalize = (path: string) => path.replace(/\/?$/, '/');
 const isCurrent = (href: string) => normalize(Astro.url.pathname) === normalize(href);
 const link = (href: string, label: string) => ({ href, label, current: isCurrent(href) });
 
-const navSections: NavSection[] = [
-  { links: [link(localizedPath(lang), t('nav.home'))] },
-  {
-    heading: t('nav.menuHeading'),
-    links: [...courses, 'all' as const].map((course) =>
-      link(localizedPath(lang, `menu/${course}`), t(`courses.${course}`)),
-    ),
-  },
-  { links: [link(localizedPath(lang, 'about'), t('nav.about'))] },
-];
+const navLinks = [link(localizedPath(lang, 'menu/all'), t('nav.recipes')), link(localizedPath(lang, 'about'), t('nav.about'))];
 
 const languageLinks = languages.map((code) => {
   const tLink = useTranslations(code);
@@ -81,6 +70,12 @@ const languageLinks = languages.map((code) => {
     <link rel="alternate" hreflang="x-default" href={absolute(alternates[defaultLang])} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap.xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Gluten:wght@900&display=swap"
+    />
 
     <meta property="og:site_name" content={siteName} />
     <meta property="og:title" content={title ?? siteName} />
@@ -97,7 +92,7 @@ const languageLinks = languages.map((code) => {
     <SiteHeader
       siteName={siteName}
       homeHref={localizedPath(lang)}
-      nav={{ label: t('nav.label'), openLabel: t('nav.open'), closeLabel: t('nav.close'), sections: navSections }}
+      nav={{ label: t('nav.label'), links: navLinks }}
       languages={{ label: t('language.label'), links: languageLinks }}
     />
     <main id="main" tabindex="-1">
@@ -112,11 +107,13 @@ const languageLinks = languages.map((code) => {
     position: absolute;
     inset-inline-start: var(--space-md);
     top: var(--space-xs);
-    z-index: var(--z-nav);
+    z-index: var(--z-skip-link);
     padding: var(--space-xs) var(--space-md);
-    border-radius: var(--radius-md);
-    background: var(--color-accent);
-    color: var(--color-on-accent);
+    border-radius: var(--radius-pill);
+    background: var(--color-brand);
+    color: var(--color-on-brand);
+    font-size: var(--text-small);
+    font-weight: var(--font-weight-bold);
     transform: translateY(-200%);
   }
 

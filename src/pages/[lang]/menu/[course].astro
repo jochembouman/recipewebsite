@@ -1,4 +1,5 @@
 ---
+import CourseNav from '../../../components/CourseNav.astro';
 import RecipeGrid from '../../../components/RecipeGrid.astro';
 import Stack from '../../../components/layout/Stack.astro';
 import PageLayout from '../../../layouts/PageLayout.astro';
@@ -19,16 +20,25 @@ const title = course === 'all' ? t('course.allTitle') : t(`courses.${course}`);
 ---
 
 <PageLayout lang={lang} title={title} description={t('course.description', { course: title })}>
-  <Stack as="header" gap="2xs">
-    <h1>{title}</h1>
-    <p class="course__count">{t.count('course.count', recipes.length)}</p>
-  </Stack>
+  <Stack gap="2xl">
+    <Stack as="header" gap="lg">
+      <Stack gap="xs">
+        <h1>{title}</h1>
+        <p class="course__count">{t.count('course.count', recipes.length)}</p>
+      </Stack>
+      <CourseNav lang={lang} current={course} />
+    </Stack>
 
-  <RecipeGrid recipes={recipes.map((recipe) => toCardData(recipe, t))} headingLevel="h2" emptyText={t('course.empty')} />
+    <RecipeGrid recipes={recipes.map((recipe) => toCardData(recipe, t))} headingLevel="h2" emptyText={t('course.empty')} />
+  </Stack>
 </PageLayout>
 
 <style>
   .course__count {
     color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-meta);
+    letter-spacing: var(--letter-spacing-meta);
+    line-height: var(--line-height-small);
   }
 </style>

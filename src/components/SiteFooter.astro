@@ -10,8 +10,9 @@ const { siteName, text } = Astro.props;
 ---
 
 <footer class="site-footer" data-print-hidden>
-  <Container>
-    <p><strong>{siteName}</strong> · {text}</p>
+  <Container class="site-footer__inner">
+    <p class="site-footer__logo">{siteName}</p>
+    <p>{text}</p>
   </Container>
 </footer>
 
@@ -20,8 +21,25 @@ const { siteName, text } = Astro.props;
     margin-top: var(--space-3xl);
     padding-block: var(--space-xl);
     border-top: var(--border-width) solid var(--color-border);
-    background: var(--color-surface);
     color: var(--color-text-muted);
-    font-size: var(--text-sm);
+    font-size: var(--text-small);
+    line-height: var(--line-height-small);
+  }
+
+  .site-footer :global(.site-footer__inner) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-xs) var(--space-md);
+  }
+
+  .site-footer__logo {
+    color: var(--color-brand);
+    font-family: var(--font-logo);
+    font-size: var(--text-heading);
+    font-weight: var(--font-weight-black);
+    line-height: var(--line-height-logo);
+    letter-spacing: var(--letter-spacing-logo);
+    text-shadow: var(--shadow-name);
   }
 </style>

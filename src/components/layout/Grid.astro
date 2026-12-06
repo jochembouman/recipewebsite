@@ -1,27 +1,58 @@
 ---
-/** Responsive auto-filling grid (e.g. recipe cards). Layout only. */
+/**
+ * Responsive grid. Either auto-fills items of at least `minItemWidth`, or uses a fixed number of
+ * `columns` that becomes `columnsWide` from 48rem. Layout only.
+ */
+type Space = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
+
 interface Props {
   as?: 'div' | 'ul' | 'ol';
   minItemWidth?: string;
-  gap?: 'sm' | 'md' | 'lg' | 'xl';
+  columns?: number;
+  columnsWide?: number;
+  gap?: Space;
+  rowGap?: Space;
   class?: string;
   [attribute: string]: unknown;
 }
 
-const { as: Tag = 'div', minItemWidth = 'var(--card-min-width)', gap = 'lg', class: className, ...rest } = Astro.props;
+const {
+  as: Tag = 'div',
+  minItemWidth = '15rem',
+  columns,
+  columnsWide = columns,
+  gap = 'lg',
+  rowGap = gap,
+  class: className,
+  ...rest
+} = Astro.props;
+
+const fixed = (count: number) => `repeat(${count}, minmax(0, 1fr))`;
+const template = columns ? fixed(columns) : `repeat(auto-fill, minmax(min(${minItemWidth}, 100%), 1fr))`;
+const templateWide = columnsWide ? fixed(columnsWide) : template;
 ---
 
-<Tag class:list={['grid', className]} style={`--grid-min: ${minItemWidth}; --grid-gap: var(--space-${gap})`} {...rest}>
+<Tag
+  class:list={['grid', className]}
+  style={`--grid-template: ${template}; --grid-template-wide: ${templateWide}; --grid-gap: var(--space-${gap}); --grid-row-gap: var(--space-${rowGap})`}
+  {...rest}
+>
   <slot />
 </Tag>
 
 <style>
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(var(--grid-min), 100%), 1fr));
-    gap: var(--grid-gap);
+    grid-template-columns: var(--grid-template);
+    gap: var(--grid-row-gap) var(--grid-gap);
     margin: 0;
     padding: 0;
+  }
+
+  @media (min-width: 48rem) {
+    .grid {
+      grid-template-columns: var(--grid-template-wide);
+    }
   }
 
   .grid:is(ul, ol) {

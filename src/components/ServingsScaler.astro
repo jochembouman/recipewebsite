@@ -1,7 +1,7 @@
 ---
 /**
- * Min/plus control for the number of servings. Rescales every `[data-amount]`
- * inside the element with id `target`. Without JavaScript only the base servings are shown.
+ * The number of servings ("Voor 4 personen") between a min and a plus button. Rescales every
+ * `[data-amount]` inside the element with id `target`. Without JavaScript only the text is shown.
  */
 import Button from './Button.astro';
 
@@ -32,11 +32,13 @@ const {
   max = 50,
 } = Astro.props;
 
-const servingsText = (servings === 1 ? servingsOneTemplate : servingsTemplate).replace('{count}', String(servings));
+const [before = '', after = ''] = (servings === 1 ? servingsOneTemplate : servingsTemplate).split('{count}');
 ---
 
 <div
   class="servings-scaler"
+  role="group"
+  aria-labelledby={`${target}-servings-label`}
   data-servings-scaler
   data-target={target}
   data-base={servings}
@@ -46,43 +48,33 @@ const servingsText = (servings === 1 ? servingsOneTemplate : servingsTemplate).r
   data-template={servingsTemplate}
   data-template-one={servingsOneTemplate}
 >
-  <p class="servings-scaler__static" data-scaler-static>{servingsText}</p>
-
-  <div class="servings-scaler__controls" role="group" aria-labelledby={`${target}-servings-label`} data-scaler-controls hidden>
-    <span class="servings-scaler__label" id={`${target}-servings-label`}>{label}</span>
-    <Button shape="icon" aria-label={decreaseLabel} aria-controls={target} data-scaler-decrease data-print-hidden>
-      <span aria-hidden="true">−</span>
-    </Button>
-    <output class="servings-scaler__value" data-scaler-value aria-hidden="true">{servings}</output>
-    <Button shape="icon" aria-label={increaseLabel} aria-controls={target} data-scaler-increase data-print-hidden>
-      <span aria-hidden="true">+</span>
-    </Button>
-  </div>
+  <span class="visually-hidden" id={`${target}-servings-label`}>{label}</span>
+  <Button shape="icon" aria-label={decreaseLabel} aria-controls={target} data-scaler-decrease data-print-hidden hidden>
+    <span aria-hidden="true">−</span>
+  </Button>
+  <span class="servings-scaler__text" data-scaler-text>{before}<b>{servings}</b>{after}</span>
+  <Button shape="icon" aria-label={increaseLabel} aria-controls={target} data-scaler-increase data-print-hidden hidden>
+    <span aria-hidden="true">+</span>
+  </Button>
   <p class="visually-hidden" aria-live="polite" data-scaler-status></p>
 </div>
 
 <style>
-  .servings-scaler__static {
-    color: var(--color-text-muted);
-  }
-
-  .servings-scaler__controls {
+  .servings-scaler {
     display: inline-flex;
     align-items: center;
     gap: var(--space-xs);
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-meta);
+    line-height: var(--line-height-small);
+    letter-spacing: var(--letter-spacing-meta);
   }
 
-  .servings-scaler__label {
-    margin-inline-end: var(--space-xs);
+  .servings-scaler__text :global(b) {
+    color: var(--color-text);
     font-weight: var(--font-weight-medium);
-  }
-
-  .servings-scaler__value {
-    min-width: 2ch;
-    font-size: var(--text-lg);
-    font-weight: var(--font-weight-bold);
     font-variant-numeric: tabular-nums;
-    text-align: center;
   }
 </style>
 
@@ -97,9 +89,7 @@ const servingsText = (servings === 1 ? servingsOneTemplate : servingsTemplate).r
     const list = target ? document.getElementById(target) : null;
     if (!list || !base) continue;
 
-    const controls = root.querySelector<HTMLElement>('[data-scaler-controls]')!;
-    const staticText = root.querySelector<HTMLElement>('[data-scaler-static]')!;
-    const value = root.querySelector<HTMLOutputElement>('[data-scaler-value]')!;
+    const text = root.querySelector<HTMLElement>('[data-scaler-text]')!;
     const status = root.querySelector<HTMLElement>('[data-scaler-status]')!;
     const decrease = root.querySelector<HTMLButtonElement>('[data-scaler-decrease]')!;
     const increase = root.querySelector<HTMLButtonElement>('[data-scaler-increase]')!;
@@ -112,23 +102,25 @@ const servingsText = (servings === 1 ? servingsOneTemplate : servingsTemplate).r
       for (const element of amounts) {
         element.textContent = formatQuantity(Number(element.dataset.amount) * factor, element.dataset.unit, locale);
       }
-      value.textContent = String(servings);
+      const [before = '', after = ''] = (servings === 1 ? templateOne : template).split('{count}');
+      const count = document.createElement('b');
+      count.textContent = String(servings);
+      text.replaceChildren(before, count, after);
       decrease.disabled = servings <= min;
       increase.disabled = servings >= max;
-      staticText.textContent = (servings === 1 ? templateOne : template).replace('{count}', String(servings));
     }
 
     function change(delta: number) {
       servings = Math.min(max, Math.max(min, servings + delta));
       render();
-      status.textContent = staticText.textContent;
+      status.textContent = text.textContent;
     }
 
     decrease.addEventListener('click', () => change(-1));
     increase.addEventListener('click', () => change(1));
 
-    controls.hidden = false;
-    staticText.classList.add('visually-hidden');
+    decrease.hidden = false;
+    increase.hidden = false;
     render();
   }
 </script>
