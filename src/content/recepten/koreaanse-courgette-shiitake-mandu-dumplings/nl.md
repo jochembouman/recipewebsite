@@ -1,9 +1,7 @@
 ---
 # Geïmporteerd uit Kookboek/Kookboek.html door scripts/import-kookboek.mjs. Concept: nog controleren.
 # Ingrediëntenkop in de bron: "Ingrediënten (voor 30 stuks):"
-# TODO: geen foto in de bron.
 title: Koreaanse courgette & shiitake mandu (dumplings)
-draft: true
 course: starter
 date: 2026-10-25
 servings:

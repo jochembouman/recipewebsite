@@ -39,12 +39,14 @@ function pick(slug: string, versions: Partial<Record<Lang, RecipeEntry>>, lang: 
   return { slug, lang, contentLang, isFallback: contentLang !== lang, entry: versions[contentLang]! };
 }
 
-/** All recipes for one language, newest first. */
+const hasPhoto = (recipe: Recipe) => (recipe.entry.data.image ? 1 : 0);
+
+/** All recipes for one language: those with a photo first, then newest first. */
 export async function getRecipes(lang: Lang): Promise<Recipe[]> {
   const bySlug = await entriesBySlug();
   return [...bySlug]
     .map(([slug, versions]) => pick(slug, versions, lang))
-    .sort((a, b) => b.entry.data.date.getTime() - a.entry.data.date.getTime());
+    .sort((a, b) => hasPhoto(b) - hasPhoto(a) || b.entry.data.date.getTime() - a.entry.data.date.getTime());
 }
 
 export async function getRecipesByCourse(lang: Lang, course: Course | 'all'): Promise<Recipe[]> {

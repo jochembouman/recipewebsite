@@ -3,7 +3,6 @@
 # Ingrediëntenkop in de bron: "Ingrediënten (5 personen):"
 # TODO: geen eigen foto (de foto in de bron is niet van ons).
 title: Katsu Curry
-draft: true
 course: main
 date: 2026-10-25
 servings:

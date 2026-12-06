@@ -1,9 +1,7 @@
 ---
 # Geïmporteerd uit Kookboek/Kookboek.html door scripts/import-kookboek.mjs. Concept: nog controleren.
 # Ingrediëntenkop in de bron: "Ingrediënten (2 personen):"
-# TODO: geen foto in de bron.
 title: Miso Champignon Risotto
-draft: true
 course: main
 date: 2026-10-25
 servings:

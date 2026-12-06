@@ -1,9 +1,7 @@
 ---
 # Geïmporteerd uit Kookboek/Kookboek.html door scripts/import-kookboek.mjs. Concept: nog controleren.
 # Ingrediëntenkop in de bron: "Ingrediënten voor 2 broden:"
-# TODO: geen foto in de bron.
 title: Zuurdesem brood
-draft: true
 course: breakfast-lunch
 date: 2026-10-25
 servings:

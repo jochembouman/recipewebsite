@@ -1,9 +1,7 @@
 ---
 # Geïmporteerd uit Kookboek/Kookboek.html door scripts/import-kookboek.mjs. Concept: nog controleren.
 # Ingrediëntenkop in de bron: "Ingrediënten (4 kleine porties):"
-# TODO: geen foto in de bron.
 title: Venkelsalade met pistachenoten
-draft: true
 course: side-salad
 date: 2026-10-25
 servings:

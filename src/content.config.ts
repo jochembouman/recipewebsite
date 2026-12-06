@@ -110,11 +110,13 @@ const recipes = defineCollection({
         if (data.draft) return;
         const required: Array<[keyof typeof data, string]> = [
           ['servings', 'servings is verplicht, bijv. { amount: 4, unit: persons }.'],
-          ['image', 'image is verplicht, bijv. ./foto.jpg.'],
-          ['imageAlt', 'imageAlt beschrijft de foto voor wie hem niet kan zien.'],
         ];
         for (const [field, message] of required) {
           if (data[field] === undefined) ctx.addIssue({ code: 'custom', path: [field], message });
+        }
+        // A photo is optional; recipes without one are listed last.
+        if (data.image !== undefined && data.imageAlt === undefined) {
+          ctx.addIssue({ code: 'custom', path: ['imageAlt'], message: 'imageAlt beschrijft de foto voor wie hem niet kan zien.' });
         }
         if (data.ingredients.length === 0) {
           ctx.addIssue({ code: 'custom', path: ['ingredients'], message: 'Voeg minstens één ingrediënt toe.' });
