@@ -3,7 +3,6 @@
 # Ingrediëntenkop in de bron: "Ingredienten voor 25 stuks:"
 # Extra foto('s) uit de bron in deze map: foto-2.jpg
 title: Meringue
-draft: true
 course: dessert
 date: 2026-10-25
 servings:

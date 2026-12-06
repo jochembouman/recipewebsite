@@ -2,7 +2,6 @@
 # Geïmporteerd uit Kookboek/Kookboek.html door scripts/import-kookboek.mjs. Concept: nog controleren.
 # Ingrediëntenkop in de bron: "Ingredienten (8 kleine bollen):"
 title: Roomijs
-draft: true
 course: dessert
 date: 2026-10-25
 servings:

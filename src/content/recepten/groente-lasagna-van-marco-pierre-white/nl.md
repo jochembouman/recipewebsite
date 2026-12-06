@@ -2,7 +2,6 @@
 # Geïmporteerd uit Kookboek/Kookboek.html door scripts/import-kookboek.mjs. Concept: nog controleren.
 # Ingrediëntenkop in de bron: "Ingrediënten (5 mensen):"
 title: Groente Lasagna van Marco Pierre White
-draft: true
 course: main
 date: 2026-10-25
 servings:

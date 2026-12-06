@@ -3,7 +3,6 @@
 # Ingrediëntenkop in de bron: "Ingrediënten voor 5 broodjes:"
 # Extra foto('s) uit de bron in deze map: foto-2.jpg
 title: Pizzabroodje
-draft: true
 course: breakfast-lunch
 date: 2026-10-25
 servings:
