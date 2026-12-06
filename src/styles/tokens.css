@@ -81,6 +81,7 @@
   --text-intro: 1.3125rem; /* 21px: intro under a title, italic */
   --text-heading: 1.875rem; /* 30px: section headings */
   --text-heading-xl: clamp(2.5rem, 1.7rem + 3.4vw, 4rem); /* 40px to 64px: page titles */
+  --text-heading-lg: clamp(2rem, 1.5rem + 2vw, 3rem); /* 32px to 48px: long page titles */
   --text-logo: 1.75rem; /* 28px: logo in the header */
   --text-logo-hero: clamp(4.5rem, 2.5rem + 9vw, 8rem); /* 72px to 128px: logo on the home page */
 
