@@ -34,7 +34,6 @@
     "countOne": "1 recipe"
   },
   "home": {
-    "intro": "Dishes we keep coming back to.",
     "latest": "Latest recipes",
     "viewAll": "View all",
     "aboutHeading": "About us",
@@ -151,18 +150,15 @@
   "about": {
     "title": "About us",
     "description": "Who is behind ja recipes and why we collect these recipes.",
-    "short": "We are Jochem and Anna. This is where we collect the recipes we love cooking most, so we can always find them again and share them.",
+    "short": "We are Jochem and Anna. This is where we collect our recipes, which we love sharing with others. The focus is on vegetarian recipes, but we also have recipes with meat or fish for special occasions.",
     "paragraphs": [
-      "We are Jochem and Anna. This is where we collect the recipes we love cooking most, so we can always find them again and share them.",
-      "This text is a placeholder. Replace it in src/i18n/nl.json and src/i18n/en.json."
+      "We are Jochem and Anna. This is where we collect our recipes, which we love sharing with others. The focus is on vegetarian recipes, but we also have recipes with meat or fish for special occasions. Like every recipe, ours are inspired by existing ones. If we have taken a recipe over directly, we include the link, but usually we give it our own twist.",
+      "Please share the recipes with others! That is what this website is for."
     ]
   },
   "notFound": {
     "title": "Page not found",
     "text": "This page doesn't exist (anymore). Perhaps the recipe has moved?",
     "home": "Go to the home page"
-  },
-  "footer": {
-    "madeWith": "Cooked with love by Jochem and Anna."
   }
 }

@@ -21,32 +21,17 @@ const allHref = localizedPath(lang, 'menu/all');
 ---
 
 <PageLayout lang={lang}>
-  <!-- The home page may play: the big logo, the olive shapes from the design system's cover with their pink shadows, and a slanted tag. -->
-  <header class="hero">
-    <Stack gap="md" class="hero__words">
-      <h1 class="hero__logo">
-        {
-          t('site.name')
-            .split(' ')
-            .map((word) => <span>{word}</span>)
-        }
-      </h1>
-      <p class="hero__intro">{t('home.intro')}</p>
-      <Tag href={allHref} variant="solid" class="hero__count">{t.count('course.count', cards.length)} →</Tag>
-    </Stack>
-
-    <svg class="hero__art" viewBox="0 0 480 320" aria-hidden="true" focusable="false">
-      <rect class="hero__shape hero__shape--pink" x="32" y="-24" width="216" height="296" rx="12"></rect>
-      <rect class="hero__shape hero__shape--pink" x="264" y="144" width="240" height="128" rx="12"></rect>
-      <rect class="hero__shape hero__shape--olive" x="24" y="-32" width="216" height="296" rx="12"></rect>
-      <rect class="hero__shape hero__shape--light" x="256" y="32" width="200" height="80" rx="40"></rect>
-      <rect class="hero__shape hero__shape--deep" x="256" y="136" width="240" height="128" rx="12"></rect>
-      <rect class="hero__shape hero__shape--cut" x="48" y="216" width="96" height="24" rx="12"></rect>
-      <rect class="hero__shape hero__shape--cut" x="152" y="216" width="64" height="24" rx="12"></rect>
-      <rect class="hero__shape hero__shape--cut" x="48" y="176" width="56" height="24" rx="12"></rect>
-      <rect class="hero__shape hero__shape--cut" x="112" y="176" width="104" height="24" rx="12"></rect>
-    </svg>
-  </header>
+  <!-- The home page may play: the big logo and a slanted tag. -->
+  <Stack as="header" gap="md" class="hero">
+    <h1 class="hero__logo">
+      {
+        t('site.name')
+          .split(' ')
+          .map((word) => <span>{word}</span>)
+      }
+    </h1>
+    <Tag href={allHref} variant="solid" class="hero__count">{t.count('course.count', cards.length)} →</Tag>
+  </Stack>
 
   <RecipeSearch
     label={t('search.label')}
@@ -82,12 +67,6 @@ const allHref = localizedPath(lang, 'menu/all');
 </PageLayout>
 
 <style>
-  .hero {
-    display: grid;
-    align-items: end;
-    gap: var(--space-xl);
-  }
-
   .hero__logo {
     display: flex;
     flex-direction: column;
@@ -101,54 +80,9 @@ const allHref = localizedPath(lang, 'menu/all');
     hyphens: none;
   }
 
-  .hero__intro {
-    max-width: 28rem;
-    font-size: var(--text-intro);
-    font-style: italic;
-    font-weight: var(--font-weight-light);
-    font-variation-settings: var(--font-variation-heading);
-    line-height: var(--line-height-intro);
-  }
-
   .hero :global(.hero__count) {
     align-self: start;
     transform: rotate(-4deg);
-  }
-
-  .hero__art {
-    display: none;
-  }
-
-  .hero__shape--pink {
-    fill: var(--pink);
-  }
-
-  .hero__shape--olive {
-    fill: var(--olive);
-  }
-
-  .hero__shape--light {
-    fill: var(--olive-light);
-  }
-
-  .hero__shape--deep {
-    fill: var(--olive-deep);
-  }
-
-  .hero__shape--cut {
-    fill: var(--color-bg);
-  }
-
-  @media (min-width: 48rem) {
-    .hero {
-      grid-template-columns: 1fr minmax(0, 30rem);
-    }
-
-    .hero__art {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
   }
 
   /* The one olive block on the page; text on olive is ink. */

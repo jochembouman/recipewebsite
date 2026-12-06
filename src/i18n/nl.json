@@ -34,7 +34,6 @@
     "countOne": "1 recept"
   },
   "home": {
-    "intro": "Gerechten die we steeds opnieuw maken.",
     "latest": "Laatste recepten",
     "viewAll": "Bekijk alles",
     "aboutHeading": "Over ons",
@@ -151,18 +150,15 @@
   "about": {
     "title": "Over ons",
     "description": "Wie er achter ja recipes zitten en waarom we deze recepten verzamelen.",
-    "short": "Wij zijn Jochem en Anna. Hier verzamelen we de recepten die we zelf het liefst koken, zodat we ze altijd terug kunnen vinden en kunnen delen.",
+    "short": "Wij zijn Jochem en Anna. Hier verzamelen we onze recepten, die we graag met anderen delen. De focus ligt op vegetarische recepten, maar we hebben ook recepten met vlees of vis voor speciale gelegenheden.",
     "paragraphs": [
-      "Wij zijn Jochem en Anna. Hier verzamelen we de recepten die we zelf het liefst koken, zodat we ze altijd terug kunnen vinden en kunnen delen.",
-      "Deze tekst is een placeholder. Vervang hem in src/i18n/nl.json en src/i18n/en.json."
+      "Wij zijn Jochem en Anna. Hier verzamelen we onze recepten, die we graag met anderen delen. De focus ligt op vegetarische recepten, maar we hebben ook recepten met vlees of vis voor speciale gelegenheden. Zoals elk recept zijn ook onze recepten geïnspireerd op bestaande recepten. Hebben we een recept direct overgenomen, dan zetten we de link erbij, maar meestal geven we er onze eigen draai aan.",
+      "Deel de recepten vooral met anderen! Daar is deze website voor bedoeld."
     ]
   },
   "notFound": {
     "title": "Pagina niet gevonden",
     "text": "Deze pagina bestaat niet (meer). Misschien is het recept verhuisd?",
     "home": "Naar de startpagina"
-  },
-  "footer": {
-    "madeWith": "Met liefde gekookt door Jochem en Anna."
   }
 }
