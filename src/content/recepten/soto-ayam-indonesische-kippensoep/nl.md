@@ -2,7 +2,6 @@
 # Geïmporteerd uit Kookboek/Kookboek.html door scripts/import-kookboek.mjs. Concept: nog controleren.
 # Ingrediëntenkop in de bron: "Ingrediënten (4 personen):"
 title: Soto Ayam (Indonesische Kippensoep)
-draft: true
 course: main
 date: 2026-10-25
 servings:

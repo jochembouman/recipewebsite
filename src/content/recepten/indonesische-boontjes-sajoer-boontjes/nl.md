@@ -2,7 +2,6 @@
 # Geïmporteerd uit Kookboek/Kookboek.html door scripts/import-kookboek.mjs. Concept: nog controleren.
 # Ingrediëntenkop in de bron: "Ingrediënten (voor 2 personen):"
 title: Indonesische Boontjes (Sajoer Boontjes)
-draft: true
 course: side-salad
 date: 2026-10-25
 servings:

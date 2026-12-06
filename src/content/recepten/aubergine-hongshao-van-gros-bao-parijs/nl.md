@@ -3,7 +3,6 @@
 # Ingrediëntenkop in de bron: "Ingrediënten (2 personen):"
 # Extra foto('s) uit de bron in deze map: foto-2.jpg
 title: Aubergine Hongshao van Gros Bao (Parijs)
-draft: true
 course: side-salad
 date: 2026-10-25
 servings:

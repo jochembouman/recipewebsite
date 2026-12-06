@@ -2,7 +2,6 @@
 # Geïmporteerd uit Kookboek/Kookboek.html door scripts/import-kookboek.mjs. Concept: nog controleren.
 # Ingrediëntenkop in de bron: "Ingrediënten voor 4 kleine pannenkoeken:"
 title: Bananen pannenkoekjes
-draft: true
 course: breakfast-lunch
 date: 2026-10-25
 servings:

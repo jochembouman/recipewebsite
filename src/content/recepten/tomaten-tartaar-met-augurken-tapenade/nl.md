@@ -2,7 +2,6 @@
 # Geïmporteerd uit Kookboek/Kookboek.html door scripts/import-kookboek.mjs. Concept: nog controleren.
 # Ingrediëntenkop in de bron: "Ingredienten (4 personen):"
 title: Tomaten tartaar met augurken-tapenade
-draft: true
 course: starter
 date: 2026-10-25
 servings:

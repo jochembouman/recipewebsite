@@ -2,7 +2,6 @@
 # Geïmporteerd uit Kookboek/Kookboek.html door scripts/import-kookboek.mjs. Concept: nog controleren.
 # Ingrediëntenkop in de bron: "Ingrediënten voor 12 koekjes:"
 title: Miso Sesam koekjes met witte chocolade
-draft: true
 course: dessert
 date: 2026-10-25
 servings:

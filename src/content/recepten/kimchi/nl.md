@@ -2,7 +2,6 @@
 # Geïmporteerd uit Kookboek/Kookboek.html door scripts/import-kookboek.mjs. Concept: nog controleren.
 # Ingrediëntenkop in de bron: "Ingredienten (2 wekpotten vol):"
 title: Kimchi
-draft: true
 course: preserves-dips
 date: 2026-10-25
 servings:
