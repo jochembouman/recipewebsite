@@ -32,7 +32,7 @@ ingredients:
         name: mat-ganjang (60g sojasaus met 20g bruine suiker en scheutje water)
       - name: "optioneel: enoki paddestoelen"
 image: ./foto.jpg
-imageAlt: Ganjang Tteokbokki met Paddestoelen
+imageAlt: Koreaanse rijstcakes met paddenstoelen in sojasaus, bedekt met bosui en sesamzaad in een gestreepte kom
 tags:
   diet:
     - vegetarian

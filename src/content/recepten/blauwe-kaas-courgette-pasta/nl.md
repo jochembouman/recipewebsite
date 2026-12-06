@@ -1,14 +1,14 @@
 ---
 # Geïmporteerd uit Kookboek/Kookboek.html door scripts/import-kookboek.mjs. Concept: nog controleren.
 # Ingrediëntenkop in de bron: "Ingrediënten (2 personen):"
-# TODO: geen foto in de bron.
 title: Blauwe Kaas Courgette Pasta
-draft: true
 course: main
 date: 2026-10-25
 servings:
   amount: 2
   unit: persons
+image: ./foto.jpg
+imageAlt: Rigatoni met gebakken courgette, doperwten en zwarte peper in een blauw-wit gestreepte kom
 ingredients:
   - items:
       - amount: 100

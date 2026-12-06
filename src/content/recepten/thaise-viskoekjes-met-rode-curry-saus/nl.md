@@ -1,12 +1,14 @@
 ---
 # Geïmporteerd uit Kookboek/Kookboek.html door scripts/import-kookboek.mjs. Concept: nog controleren.
 # Ingrediëntenkop in de bron: "Ingrediënten:"
-# TODO: servings ontbreekt (geen porties in de bron). Vul aan als { amount, unit }.
 # TODO: geen foto in de bron.
 title: Thaise Viskoekjes met Rode Curry saus
 draft: true
 course: starter
 date: 2026-10-25
+servings:
+  amount: 2
+  unit: persons
 ingredients:
   - items:
       - amount: 300

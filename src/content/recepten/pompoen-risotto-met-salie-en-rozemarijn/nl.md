@@ -30,7 +30,7 @@ ingredients:
       - name: "Optioneel: rucola"
 note: simpel slaatje van rucola, balsamicoglaze, zout en pijnboompitten is er erg lekker bij
 image: ./foto.jpg
-imageAlt: Pompoen Risotto met salie en rozemarijn
+imageAlt: Oranje pompoenrisotto met stukjes pompoen, salie en geraspte kaas in een diep wit bord
 ---
 
 1. Verwarm de oven voor op 220 graden. Zodra de oven warm is, stop de pompoen met olie, zout, peper en de helft van de salie en rozemarijn.

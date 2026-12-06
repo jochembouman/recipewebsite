@@ -1,14 +1,14 @@
 ---
 # Geïmporteerd uit Kookboek/Kookboek.html door scripts/import-kookboek.mjs. Concept: nog controleren.
 # Ingrediëntenkop in de bron: "Ingrediënten (2 personen) :"
-# TODO: geen foto in de bron.
 title: Paddenstoelenragu met Pasteitjes
-draft: true
 course: main
 date: 2026-10-25
 servings:
   amount: 2
   unit: persons
+image: ./foto.jpg
+imageAlt: Twee pasteitjes gevuld met paddenstoelenragout van champignons, oesterzwammen, wortel en bleekselderij op een wit bord
 ingredients:
   - items:
       - amount: 200

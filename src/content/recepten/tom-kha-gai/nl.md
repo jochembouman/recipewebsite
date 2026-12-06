@@ -56,7 +56,7 @@ note: |-
 
   Als je een meer chique versie wilt maken, dan is het lekker om na stap 3 de soep te zeven. Daarnaast is het lekker om dan van de koriander een olie te maken. Dit doe je door koriander zout en olie te blenden (niet te veel olie gebruiken zodat het lekker intens van smaak is).
 image: ./foto.jpg
-imageAlt: Tom Kha Gai
+imageAlt: Romige kokossoep met champignons, bosui en koriander in een gestreepte kom
 tags:
   diet:
     - vegetarian
